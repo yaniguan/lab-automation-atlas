@@ -997,6 +997,32 @@ def check_url(
                 continue
             break
 
+    if (
+        opener_factory is None
+        and last_code in TRANSIENT_HTTP_CODES
+        and orig_host == "github.com"
+    ):
+        gh_parts = [seg for seg in parsed.path.split("/") if seg]
+        if len(gh_parts) >= 5 and gh_parts[2] == "blob":
+            owner, repo = gh_parts[0], gh_parts[1]
+            ref_and_path = "/".join(gh_parts[3:])
+            raw_blob_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{ref_and_path}"
+            raw_res = check_url(
+                raw_blob_url,
+                timeout=timeout,
+                max_retries=1,
+                backoff_base=backoff_base,
+                max_backoff=max_backoff,
+                require_https=require_https,
+                resolve_dns=resolve_dns,
+                sleep_fn=sleep_fn,
+                resolver=resolver,
+            )
+            if raw_res.ok and isinstance(raw_res.status_code, int) and 200 <= raw_res.status_code < 300:
+                last_code = raw_res.status_code
+                last_error = None
+                body_snippet = b""
+
     latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     title = _extract_title(body_snippet)
     soft_404 = _is_soft_404_title(title)

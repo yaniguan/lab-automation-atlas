@@ -85,7 +85,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--max-retries",
         type=int,
-        default=2,
+        default=4,
         help="Retries on transient 429/502/503/504 or timeout errors.",
     )
     return parser
