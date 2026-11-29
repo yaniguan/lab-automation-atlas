@@ -104,6 +104,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         per_host_limit=args.per_host_limit,
         timeout=args.timeout,
         max_retries=args.max_retries,
+        backoff_base=1.0,
     )
 
     for loc in report["local_results"]:

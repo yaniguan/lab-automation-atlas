@@ -1003,14 +1003,23 @@ def check_url(
         and orig_host == "github.com"
     ):
         gh_parts = [seg for seg in parsed.path.split("/") if seg]
+        fallback_probe_url: str | None = None
         if len(gh_parts) >= 5 and gh_parts[2] == "blob":
             owner, repo = gh_parts[0], gh_parts[1]
             ref_and_path = "/".join(gh_parts[3:])
-            raw_blob_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{ref_and_path}"
-            raw_res = check_url(
-                raw_blob_url,
+            fallback_probe_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{ref_and_path}"
+        elif len(gh_parts) == 2:
+            owner, repo = gh_parts[0], gh_parts[1]
+            if repo.endswith(".git"):
+                repo = repo[:-4]
+            fallback_probe_url = (
+                f"https://github.com/{owner}/{repo}.git/info/refs?service=git-upload-pack"
+            )
+        if fallback_probe_url is not None:
+            probe_res = check_url(
+                fallback_probe_url,
                 timeout=timeout,
-                max_retries=1,
+                max_retries=2,
                 backoff_base=backoff_base,
                 max_backoff=max_backoff,
                 require_https=require_https,
@@ -1018,8 +1027,8 @@ def check_url(
                 sleep_fn=sleep_fn,
                 resolver=resolver,
             )
-            if raw_res.ok and isinstance(raw_res.status_code, int) and 200 <= raw_res.status_code < 300:
-                last_code = raw_res.status_code
+            if probe_res.ok and isinstance(probe_res.status_code, int) and 200 <= probe_res.status_code < 300:
+                last_code = probe_res.status_code
                 last_error = None
                 body_snippet = b""
 
@@ -1105,15 +1114,51 @@ def check_urls_concurrent(
                 resolver=resolver,
             )
 
-    workers = max(1, min(max_workers, len(unique_urls)))
-    results_by_url: dict[str, LinkCheckResult] = {}
+    if opener_factory is None:
+        # Deduplicate fragment-identical URLs (e.g. /cod/ and /cod/#license) to prevent dual-socket resets
+        rep_by_no_frag: dict[str, str] = {}
+        for u in unique_urls:
+            nf = _strip_fragment(u) if u.lower().startswith(("https://", "http://")) else u
+            rep_by_no_frag.setdefault(nf, u)
+        probe_urls = sorted(set(rep_by_no_frag.values()))
+    else:
+        rep_by_no_frag = {u: u for u in unique_urls}
+        probe_urls = unique_urls
+
+    workers = max(1, min(max_workers, len(probe_urls)))
+    results_by_rep: dict[str, LinkCheckResult] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        future_map = {pool.submit(_worker, u): u for u in unique_urls}
+        future_map = {pool.submit(_worker, u): u for u in probe_urls}
         for fut in concurrent.futures.as_completed(future_map):
             u = future_map[fut]
-            results_by_url[u] = fut.result()
+            results_by_rep[u] = fut.result()
 
-    return [results_by_url[u] for u in unique_urls]
+    out_results: list[LinkCheckResult] = []
+    for u in unique_urls:
+        nf = _strip_fragment(u) if (opener_factory is None and u.lower().startswith(("https://", "http://"))) else u
+        rep_u = rep_by_no_frag[nf]
+        base_res = results_by_rep[rep_u]
+        if rep_u == u:
+            out_results.append(base_res)
+        else:
+            out_results.append(
+                LinkCheckResult(
+                    url=u,
+                    final_url=base_res.final_url,
+                    status_code=base_res.status_code,
+                    ok=base_res.ok,
+                    method=base_res.method,
+                    redirect_count=base_res.redirect_count,
+                    cross_domain_redirect=base_res.cross_domain_redirect,
+                    root_redirect_warning=base_res.root_redirect_warning,
+                    soft_404_warning=base_res.soft_404_warning,
+                    waf_allowlisted=base_res.waf_allowlisted,
+                    page_title=base_res.page_title,
+                    latency_ms=base_res.latency_ms,
+                    error=base_res.error,
+                )
+            )
+    return out_results
 
 
 def audit_markdown_files(
