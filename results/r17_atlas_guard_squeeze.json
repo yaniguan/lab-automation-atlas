@@ -1,0 +1,75 @@
+{
+  "round": "R17",
+  "repository": "lab-automation-atlas",
+  "layer": "L5",
+  "environment": {
+    "python_version": "3.13.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "catalog_entries": 84,
+    "compiled_url_prefixes": 190
+  },
+  "batch_50k_provenance_audit": {
+    "num_rows": 50000,
+    "before_legacy_row_audit": {
+      "rows_per_sec": 18458.9,
+      "us_per_row": 54.174,
+      "wall_time_ms": 2708.72
+    },
+    "after_fast_atlas_policy_guard": {
+      "rows_per_sec": 1291535.8,
+      "us_per_row": 0.774,
+      "wall_time_ms": 38.71,
+      "speedup_vs_legacy_row_audit_x": 69.97,
+      "speedup_vs_legacy_wire_packet_x": 195.22
+    },
+    "after_columnar_batch_mode": {
+      "rows_per_sec": 1946434.1,
+      "us_per_row": 0.514,
+      "wall_time_ms": 25.69
+    },
+    "strictly_unique_50k_cold_urls": {
+      "before_rows_per_sec": 17621.8,
+      "before_us_per_row": 56.748,
+      "after_rows_per_sec": 151943.9,
+      "after_us_per_row": 6.581,
+      "speedup_x": 8.62
+    }
+  },
+  "component_microbenchmarks": {
+    "url_canonical_prefix_match_50k": {
+      "before_urls_per_sec": 58455.9,
+      "before_us_per_url": 17.107,
+      "after_urls_per_sec": 1276363.3,
+      "after_us_per_url": 0.783,
+      "speedup_x": 21.83
+    },
+    "spdx_expression_eval_50k": {
+      "before_exprs_per_sec": 324599.4,
+      "before_us_per_expr": 3.081,
+      "after_exprs_per_sec": 6889234.9,
+      "after_us_per_expr": 0.145,
+      "speedup_x": 21.22
+    },
+    "autolab_wire_process_packet_10k": {
+      "before_packets_per_sec": 6616.0,
+      "before_us_per_packet": 151.15,
+      "after_packets_per_sec": 52241.5,
+      "after_us_per_packet": 19.142,
+      "speedup_x": 7.9
+    }
+  },
+  "exact_policy_parity": {
+    "eval_only_43_url_alias_traps_blocked": "43/43",
+    "eval_only_all_catalog_alias_variants_blocked": "177/177",
+    "lean_160_policy_lut_parity": "160/160",
+    "batch_50k_realistic_exact_parity": "50000/50000",
+    "batch_50k_cold_unique_exact_parity": "50000/50000",
+    "policy_parity_rate": 1.0
+  },
+  "robot_calibration_manifest_gate": {
+    "manifests_per_sec": 8853.5,
+    "us_per_manifest": 112.949,
+    "adversarial_fault_catch_rate": "6/6",
+    "valid_manifest_false_blocks": 0
+  }
+}

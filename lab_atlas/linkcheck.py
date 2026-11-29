@@ -396,6 +396,10 @@ def check_local_link(target: str, source_file: Path, repo_root: Path) -> LocalLi
 
 _DNS_LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 _HEX_TOKEN_RE = re.compile(r"^0[xX][0-9a-fA-F]+$")
+_ASCII_CTL_OR_BACKSLASH_RE = re.compile(r"[\x00-\x20\x7f\\]")
+_IPV4_CHARS_RE = re.compile(r"^[0-9.]+$")
+_NETLOC_TERMINATOR_RE = re.compile(r"[/?#]")
+_VERIFIED_PUBLIC_HTTPS_NETLOCS: set[str] = set()
 
 
 def _extract_embedded_ipv4_candidates(ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address) -> list[ipaddress.IPv4Address]:
@@ -465,7 +469,7 @@ def validate_url_target(
     """Validate URL scheme, credentials, canonical hostname/port, and IP/DNS SSRF boundaries."""
     if not isinstance(url, str) or not url:
         raise SecurityValidationError(f"Empty or non-string URL rejected: {url!r}.")
-    if any(ord(ch) <= 0x20 or ord(ch) >= 0x7F for ch in url) or "\\" in url:
+    if not url.isascii() or _ASCII_CTL_OR_BACKSLASH_RE.search(url) is not None:
         raise SecurityValidationError(
             f"Control, whitespace, backslash, or non-ASCII characters forbidden in URL: {url!r}."
         )
@@ -504,12 +508,15 @@ def validate_url_target(
 
     effective_port = explicit_port or (443 if scheme == "https" else 80)
 
-    try:
-        ip_obj = ipaddress.ip_address(host)
-        is_literal_ip = True
-    except ValueError:
-        ip_obj = None
-        is_literal_ip = False
+    ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address | None = None
+    is_literal_ip = False
+    if ":" in host or _IPV4_CHARS_RE.match(host):
+        try:
+            ip_obj = ipaddress.ip_address(host)
+            is_literal_ip = True
+        except ValueError:
+            ip_obj = None
+            is_literal_ip = False
 
     if is_literal_ip and ip_obj is not None:
         canonical_ip = str(ip_obj)
@@ -554,6 +561,32 @@ def validate_url_target(
                 pinned_ips[(host, effective_port)] = approved
 
     return parsed
+
+
+def is_https_public_url_fast(url: object) -> bool:
+    """Fast offline HTTPS + public-host SSRF check with exact `validate_url_target` parity."""
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return False
+    if not url.isascii() or _ASCII_CTL_OR_BACKSLASH_RE.search(url) is not None:
+        return False
+    rest = url[8:]
+    if not rest:
+        return False
+    if "?" not in rest and "#" not in rest:
+        slash_idx = rest.find("/")
+        netloc = rest if slash_idx == -1 else rest[:slash_idx]
+    else:
+        m = _NETLOC_TERMINATOR_RE.search(rest)
+        netloc = rest if m is None else rest[: m.start()]
+    if netloc in _VERIFIED_PUBLIC_HTTPS_NETLOCS:
+        return True
+    try:
+        validate_url_target(url, require_https=True, resolve_dns=False)
+    except SecurityValidationError:
+        return False
+    if len(_VERIFIED_PUBLIC_HTTPS_NETLOCS) < 8192:
+        _VERIFIED_PUBLIC_HTTPS_NETLOCS.add(netloc)
+    return True
 
 
 def registrable_domain(hostname: str) -> str:
