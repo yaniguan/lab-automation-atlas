@@ -1,4 +1,4 @@
-"""lab_atlas: Machine-readable catalog, schema validator, SPDX parser, and link auditor."""
+"""lab_atlas: Machine-readable catalog, schema validator, SPDX parser, fast guard, and link auditor."""
 
 from .catalog import (
     ALLOWED_CATEGORIES,
@@ -17,6 +17,18 @@ from .catalog import (
     load_schema,
     validate_catalog,
 )
+from .fast_guard import (
+    POLICY_160_LUT,
+    BatchAuditReport,
+    CalibrationManifestDecision,
+    CalibrationViolation,
+    CompiledEntryPosture,
+    FastAtlasPolicyGuard,
+    ProvenanceVerdict,
+    compute_labware_definition_sha256,
+    get_default_fast_guard,
+    verify_robot_calibration_manifest,
+)
 from .linkcheck import (
     DEFAULT_USER_AGENT,
     WAF_403_ALLOWLIST_DOMAINS,
@@ -30,6 +42,7 @@ from .linkcheck import (
     check_urls_concurrent,
     extract_links,
     extract_urls,
+    is_https_public_url_fast,
     validate_url_target,
     write_link_report,
 )
@@ -54,8 +67,12 @@ from .spdx import (
 )
 from .urlmatch import (
     CROSS_REF_LINK_LABELS,
+    CompiledUrlPrefixIndex,
+    ProvenanceSlugs,
     build_entry_url_prefixes,
     canonicalize_url_for_match,
+    compile_url_prefix_index,
+    extract_provenance_slugs,
     match_url_prefixes,
 )
 
@@ -74,12 +91,21 @@ __all__ = [
     "DEFAULT_USER_AGENT",
     "LICENSE_CLASSES_ORDERED",
     "PERMISSIVE_SPDX_ALLOWLIST",
+    "POLICY_160_LUT",
     "WAF_403_ALLOWLIST_DOMAINS",
+    "BatchAuditReport",
+    "CalibrationManifestDecision",
+    "CalibrationViolation",
+    "CompiledEntryPosture",
+    "CompiledUrlPrefixIndex",
+    "FastAtlasPolicyGuard",
     "LicenseEvaluation",
     "LinkCheckResult",
     "LocalLinkResult",
     "PinnedHTTPHandler",
     "PinnedHTTPSHandler",
+    "ProvenanceSlugs",
+    "ProvenanceVerdict",
     "SpdxParseError",
     "audit_markdown_files",
     "build_compatibility_matrix",
@@ -90,13 +116,18 @@ __all__ = [
     "check_readme_sync",
     "check_url",
     "check_urls_concurrent",
+    "compile_url_prefix_index",
+    "compute_labware_definition_sha256",
     "dump_catalog_yaml",
     "effective_license_class",
     "evaluate_spdx_expression",
     "extract_links",
+    "extract_provenance_slugs",
     "extract_urls",
     "filter_entries",
+    "get_default_fast_guard",
     "is_generic_or_bare_arxiv_license_evidence",
+    "is_https_public_url_fast",
     "license_conj",
     "license_disj",
     "load_catalog",
@@ -110,5 +141,6 @@ __all__ = [
     "sync_readme",
     "validate_catalog",
     "validate_url_target",
+    "verify_robot_calibration_manifest",
     "write_link_report",
 ]

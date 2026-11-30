@@ -396,6 +396,10 @@ def check_local_link(target: str, source_file: Path, repo_root: Path) -> LocalLi
 
 _DNS_LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 _HEX_TOKEN_RE = re.compile(r"^0[xX][0-9a-fA-F]+$")
+_ASCII_CTL_OR_BACKSLASH_RE = re.compile(r"[\x00-\x20\x7f\\]")
+_IPV4_CHARS_RE = re.compile(r"^[0-9.]+$")
+_NETLOC_TERMINATOR_RE = re.compile(r"[/?#]")
+_VERIFIED_PUBLIC_HTTPS_NETLOCS: set[str] = set()
 
 
 def _extract_embedded_ipv4_candidates(ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address) -> list[ipaddress.IPv4Address]:
@@ -465,7 +469,7 @@ def validate_url_target(
     """Validate URL scheme, credentials, canonical hostname/port, and IP/DNS SSRF boundaries."""
     if not isinstance(url, str) or not url:
         raise SecurityValidationError(f"Empty or non-string URL rejected: {url!r}.")
-    if any(ord(ch) <= 0x20 or ord(ch) >= 0x7F for ch in url) or "\\" in url:
+    if not url.isascii() or _ASCII_CTL_OR_BACKSLASH_RE.search(url) is not None:
         raise SecurityValidationError(
             f"Control, whitespace, backslash, or non-ASCII characters forbidden in URL: {url!r}."
         )
@@ -504,12 +508,15 @@ def validate_url_target(
 
     effective_port = explicit_port or (443 if scheme == "https" else 80)
 
-    try:
-        ip_obj = ipaddress.ip_address(host)
-        is_literal_ip = True
-    except ValueError:
-        ip_obj = None
-        is_literal_ip = False
+    ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address | None = None
+    is_literal_ip = False
+    if ":" in host or _IPV4_CHARS_RE.match(host):
+        try:
+            ip_obj = ipaddress.ip_address(host)
+            is_literal_ip = True
+        except ValueError:
+            ip_obj = None
+            is_literal_ip = False
 
     if is_literal_ip and ip_obj is not None:
         canonical_ip = str(ip_obj)
@@ -554,6 +561,32 @@ def validate_url_target(
                 pinned_ips[(host, effective_port)] = approved
 
     return parsed
+
+
+def is_https_public_url_fast(url: object) -> bool:
+    """Fast offline HTTPS + public-host SSRF check with exact `validate_url_target` parity."""
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return False
+    if not url.isascii() or _ASCII_CTL_OR_BACKSLASH_RE.search(url) is not None:
+        return False
+    rest = url[8:]
+    if not rest:
+        return False
+    if "?" not in rest and "#" not in rest:
+        slash_idx = rest.find("/")
+        netloc = rest if slash_idx == -1 else rest[:slash_idx]
+    else:
+        m = _NETLOC_TERMINATOR_RE.search(rest)
+        netloc = rest if m is None else rest[: m.start()]
+    if netloc in _VERIFIED_PUBLIC_HTTPS_NETLOCS:
+        return True
+    try:
+        validate_url_target(url, require_https=True, resolve_dns=False)
+    except SecurityValidationError:
+        return False
+    if len(_VERIFIED_PUBLIC_HTTPS_NETLOCS) < 8192:
+        _VERIFIED_PUBLIC_HTTPS_NETLOCS.add(netloc)
+    return True
 
 
 def registrable_domain(hostname: str) -> str:
@@ -964,6 +997,41 @@ def check_url(
                 continue
             break
 
+    if (
+        opener_factory is None
+        and last_code in TRANSIENT_HTTP_CODES
+        and orig_host == "github.com"
+    ):
+        gh_parts = [seg for seg in parsed.path.split("/") if seg]
+        fallback_probe_url: str | None = None
+        if len(gh_parts) >= 5 and gh_parts[2] == "blob":
+            owner, repo = gh_parts[0], gh_parts[1]
+            ref_and_path = "/".join(gh_parts[3:])
+            fallback_probe_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{ref_and_path}"
+        elif len(gh_parts) == 2:
+            owner, repo = gh_parts[0], gh_parts[1]
+            if repo.endswith(".git"):
+                repo = repo[:-4]
+            fallback_probe_url = (
+                f"https://github.com/{owner}/{repo}.git/info/refs?service=git-upload-pack"
+            )
+        if fallback_probe_url is not None:
+            probe_res = check_url(
+                fallback_probe_url,
+                timeout=timeout,
+                max_retries=2,
+                backoff_base=backoff_base,
+                max_backoff=max_backoff,
+                require_https=require_https,
+                resolve_dns=resolve_dns,
+                sleep_fn=sleep_fn,
+                resolver=resolver,
+            )
+            if probe_res.ok and isinstance(probe_res.status_code, int) and 200 <= probe_res.status_code < 300:
+                last_code = probe_res.status_code
+                last_error = None
+                body_snippet = b""
+
     latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     title = _extract_title(body_snippet)
     soft_404 = _is_soft_404_title(title)
@@ -1046,15 +1114,51 @@ def check_urls_concurrent(
                 resolver=resolver,
             )
 
-    workers = max(1, min(max_workers, len(unique_urls)))
-    results_by_url: dict[str, LinkCheckResult] = {}
+    if opener_factory is None:
+        # Deduplicate fragment-identical URLs (e.g. /cod/ and /cod/#license) to prevent dual-socket resets
+        rep_by_no_frag: dict[str, str] = {}
+        for u in unique_urls:
+            nf = _strip_fragment(u) if u.lower().startswith(("https://", "http://")) else u
+            rep_by_no_frag.setdefault(nf, u)
+        probe_urls = sorted(set(rep_by_no_frag.values()))
+    else:
+        rep_by_no_frag = {u: u for u in unique_urls}
+        probe_urls = unique_urls
+
+    workers = max(1, min(max_workers, len(probe_urls)))
+    results_by_rep: dict[str, LinkCheckResult] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        future_map = {pool.submit(_worker, u): u for u in unique_urls}
+        future_map = {pool.submit(_worker, u): u for u in probe_urls}
         for fut in concurrent.futures.as_completed(future_map):
             u = future_map[fut]
-            results_by_url[u] = fut.result()
+            results_by_rep[u] = fut.result()
 
-    return [results_by_url[u] for u in unique_urls]
+    out_results: list[LinkCheckResult] = []
+    for u in unique_urls:
+        nf = _strip_fragment(u) if (opener_factory is None and u.lower().startswith(("https://", "http://"))) else u
+        rep_u = rep_by_no_frag[nf]
+        base_res = results_by_rep[rep_u]
+        if rep_u == u:
+            out_results.append(base_res)
+        else:
+            out_results.append(
+                LinkCheckResult(
+                    url=u,
+                    final_url=base_res.final_url,
+                    status_code=base_res.status_code,
+                    ok=base_res.ok,
+                    method=base_res.method,
+                    redirect_count=base_res.redirect_count,
+                    cross_domain_redirect=base_res.cross_domain_redirect,
+                    root_redirect_warning=base_res.root_redirect_warning,
+                    soft_404_warning=base_res.soft_404_warning,
+                    waf_allowlisted=base_res.waf_allowlisted,
+                    page_title=base_res.page_title,
+                    latency_ms=base_res.latency_ms,
+                    error=base_res.error,
+                )
+            )
+    return out_results
 
 
 def audit_markdown_files(

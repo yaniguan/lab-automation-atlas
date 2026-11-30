@@ -85,7 +85,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--max-retries",
         type=int,
-        default=2,
+        default=4,
         help="Retries on transient 429/502/503/504 or timeout errors.",
     )
     return parser
@@ -104,6 +104,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         per_host_limit=args.per_host_limit,
         timeout=args.timeout,
         max_retries=args.max_retries,
+        backoff_base=1.0,
     )
 
     for loc in report["local_results"]:

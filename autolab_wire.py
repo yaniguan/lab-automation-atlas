@@ -2,19 +2,21 @@
 
 Dynamically grounds target hardware platforms from `atlas.json` (cached by `(path, st_mtime_ns)`),
 enforces canonical HTTPS-only public-host SSRF safety, canonicalizes equivalent upstream URLs
-(`lab_atlas.urlmatch`), evaluates compound SPDX license expressions (`AND`, `OR`, `WITH`) plus
-parent-lineage taint (`lab_atlas.spdx`), and applies the boolean resource policy in parity with
-`LabAtlasLean.checkAtlasResource` (`lean/LabAtlasLean/Parity.lean`; URL canonicalization and SPDX
-string parsing run in Python, while the boolean policy and lattice operations are verified in Lean).
+(`lab_atlas.urlmatch` + `lab_atlas.fast_guard.FastAtlasPolicyGuard`), evaluates compound SPDX
+license expressions (`AND`, `OR`, `WITH`) plus parent-lineage taint (`lab_atlas.spdx`), optionally
+enforces fail-closed robot calibration & labware provenance manifests (`verify_robot_calibration_manifest`),
+and applies the boolean resource policy in parity with `LabAtlasLean.checkAtlasResource`
+(`lean/LabAtlasLean/Parity.lean`; URL canonicalization and SPDX string parsing run in Python, while
+the boolean policy and lattice operations are verified in Lean).
 """
 
 from __future__ import annotations
 
 import copy
+import os
 import re
 import sys
 import urllib.error
-import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
@@ -24,10 +26,15 @@ LAYER = "L5"
 SCHEMA_VERSION = "autolab-wire/v1"
 
 REPO_DIR = Path(__file__).resolve().parent
+_DEFAULT_ATLAS_PATH = (REPO_DIR / "atlas.json").resolve()
 if str(REPO_DIR) not in sys.path:
     sys.path.insert(0, str(REPO_DIR))
 
 from lab_atlas.catalog import filter_entries, load_catalog, resolve_catalog_path  # noqa: E402
+from lab_atlas.fast_guard import (  # noqa: E402
+    FastAtlasPolicyGuard,
+    verify_robot_calibration_manifest,
+)
 from lab_atlas.linkcheck import SecurityValidationError, validate_url_target  # noqa: E402
 from lab_atlas.spdx import (  # noqa: E402
     PERMISSIVE_SPDX_ALLOWLIST,
@@ -38,13 +45,15 @@ from lab_atlas.spdx import (  # noqa: E402
 )
 from lab_atlas.urlmatch import (  # noqa: E402
     CROSS_REF_LINK_LABELS,
-    build_entry_url_prefixes,
+    CompiledUrlPrefixIndex,
     canonicalize_url_for_match,
     match_url_prefixes,
 )
 
 # Permissive training license allowlist re-exported for downstream wire inspection
 ALLOWED_TRAINING_SPDX_LICENSES: frozenset[str] = PERMISSIVE_SPDX_ALLOWLIST
+
+_IMMUTABLE_SCALAR_TYPES = (str, bool, int, float, type(None))
 
 _PLATFORM_ALIASES: dict[str, str] = {
     "ot2": "opentrons_ot2",
@@ -119,10 +128,10 @@ class _ResolvedPlatformRecord:
     dead_volume_floor_ul: float | None
     min_temp_c: float | None
     max_temp_c: float | None
-    protocol_formats: list[str]
+    protocol_formats: tuple[str, ...]
     has_simulator: bool
-    matched_catalog_ids: list[str]
-    analytical_modalities: list[str]
+    matched_catalog_ids: tuple[str, ...]
+    analytical_modalities: tuple[str, ...]
 
 
 @dataclass
@@ -131,23 +140,42 @@ class _IndexedAtlas:
     catalog: dict[str, Any]
     platforms: dict[str, _ResolvedPlatformRecord]
     url_prefixes: list[tuple[str, dict[str, Any]]]
+    url_index: CompiledUrlPrefixIndex
+    fast_guard: FastAtlasPolicyGuard
 
 
 _INDEX_CACHE: dict[Path, _IndexedAtlas] = {}
+_SLUG_NORM_CACHE: dict[str, str] = {}
 
 
 def _normalize_slug(raw: str) -> str:
+    hit = _SLUG_NORM_CACHE.get(raw)
+    if hit is not None:
+        return hit
     cleaned = re.sub(r"[^a-z0-9]+", "_", raw.strip().lower()).strip("_")
-    return _PLATFORM_ALIASES.get(cleaned, cleaned)
+    res = _PLATFORM_ALIASES.get(cleaned, cleaned)
+    if len(_SLUG_NORM_CACHE) < 1024:
+        _SLUG_NORM_CACHE[raw] = res
+    return res
 
 
 def _normalize_url_for_match(url: str) -> str:
     return canonicalize_url_for_match(url)
 
 
-def _build_indexed_atlas(catalog_path: Path) -> _IndexedAtlas:
-    resolved = resolve_catalog_path(catalog_path)
-    mtime_ns = resolved.stat().st_mtime_ns
+def _fast_copy_packet(packet: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in packet.items():
+        if type(v) in _IMMUTABLE_SCALAR_TYPES:
+            out[k] = v
+        else:
+            out[k] = copy.deepcopy(v)
+    return out
+
+
+def _build_indexed_atlas(catalog_path: Path | None = None) -> _IndexedAtlas:
+    resolved = _DEFAULT_ATLAS_PATH if catalog_path is None else resolve_catalog_path(catalog_path)
+    mtime_ns = os.stat(resolved).st_mtime_ns
     cached = _INDEX_CACHE.get(resolved)
     if cached is not None and cached.mtime_ns == mtime_ns:
         return cached
@@ -207,27 +235,31 @@ def _build_indexed_atlas(catalog_path: Path) -> _IndexedAtlas:
             ),
             min_temp_c=float(prof["min_temp_c"]) if prof.get("min_temp_c") is not None else None,
             max_temp_c=float(prof["max_temp_c"]) if prof.get("max_temp_c") is not None else None,
-            protocol_formats=formats,
+            protocol_formats=tuple(formats),
             has_simulator=has_sim,
-            matched_catalog_ids=matched_ids,
-            analytical_modalities=modalities,
+            matched_catalog_ids=tuple(matched_ids),
+            analytical_modalities=tuple(modalities),
         )
 
-    # 2. Build canonical URL prefix index for catalog contamination / license cross-matching
-    url_prefixes = build_entry_url_prefixes(entries, cross_ref_labels=_CROSS_REF_LABELS)
+    # 2. Pre-compile O(1) URL prefix index & FastAtlasPolicyGuard
+    fast_guard = FastAtlasPolicyGuard(catalog, cross_ref_labels=_CROSS_REF_LABELS)
+    url_index = fast_guard.url_index
+    url_prefixes = list(url_index.url_prefixes)
 
     indexed = _IndexedAtlas(
         mtime_ns=mtime_ns,
         catalog=catalog,
         platforms=platforms,
         url_prefixes=url_prefixes,
+        url_index=url_index,
+        fast_guard=fast_guard,
     )
     _INDEX_CACHE[resolved] = indexed
     return indexed
 
 
 def _match_catalog_entries_by_url(url: str, indexed: _IndexedAtlas) -> list[dict[str, Any]]:
-    return match_url_prefixes(url, indexed.url_prefixes)
+    return match_url_prefixes(url, indexed.url_index)
 
 
 def _match_catalog_entry_by_url(url: str, indexed: _IndexedAtlas) -> dict[str, Any] | None:
@@ -264,11 +296,11 @@ def process_packet(
     catalog_path: str | Path | None = None,
     resolver: Callable[..., Any] | None = None,
 ) -> dict[str, Any]:
-    """Validate L5 platform grounding, HTTPS SSRF bounds, and default-deny SPDX training posture."""
+    """Validate L5 platform grounding, HTTPS SSRF bounds, SPDX training posture, and calibration manifest."""
     if not isinstance(packet, dict):
         raise TypeError(f"autolab_wire packet must be a dict, got {type(packet).__name__}")
 
-    out: dict[str, Any] = copy.deepcopy(packet)
+    out: dict[str, Any] = _fast_copy_packet(packet)
     out.setdefault("schema_version", SCHEMA_VERSION)
     out.setdefault("halted", False)
     out.setdefault("halt_reason", None)
@@ -288,9 +320,10 @@ def process_packet(
         out["bottom_reasoning_traces"] = []
         malformed_fields.append("bottom_reasoning_traces")
 
-    indexed = _build_indexed_atlas(Path(catalog_path) if catalog_path else (REPO_DIR / "atlas.json"))
+    indexed = _build_indexed_atlas(Path(catalog_path) if catalog_path else None)
     entries = indexed.catalog["entries"]
     len_entries = len(entries)
+    fast_guard = indexed.fast_guard
 
     has_platform_key = "target_platform" in out
     raw_platform = out.get("target_platform", "opentrons_ot2")
@@ -302,50 +335,49 @@ def process_packet(
             platform_record = indexed.platforms.get(norm_platform)
         else:
             target_platform = stripped_platform
-            norm_platform = ""
             platform_record = None
     else:
         target_platform = repr(raw_platform) if has_platform_key else ""
-        norm_platform = ""
         platform_record = None
 
     resource_url = out.get("resource_url", "https://github.com/yaniguan/stepbot")
 
     raw_for_training = out.get("for_training", True)
-    if isinstance(raw_for_training, bool):
+    if type(raw_for_training) is bool:
         for_training = raw_for_training
     else:
         for_training = True
         malformed_fields.append("for_training")
 
     raw_commercial = out.get("commercial", True)
-    if isinstance(raw_commercial, bool):
+    if type(raw_commercial) is bool:
         commercial = raw_commercial
     else:
         commercial = True
         malformed_fields.append("commercial")
 
     raw_resolve_dns = out.get("resolve_dns", False)
-    if isinstance(raw_resolve_dns, bool):
+    if type(raw_resolve_dns) is bool:
         resolve_dns = raw_resolve_dns
     else:
         resolve_dns = False
         malformed_fields.append("resolve_dns")
 
     pinned_ips: dict[tuple[str, int], list[str]] = {}
-    url_safe = _is_https_ssrf_safe(
-        resource_url,
-        resolve_dns=resolve_dns,
-        resolver=resolver,
-        pinned_ips=pinned_ips if resolve_dns else None,
-    )
-
-    # 1. Cross-match canonicalized resource_url against verified atlas.json governance records
-    matched_entries = (
-        _match_catalog_entries_by_url(resource_url, indexed)
-        if isinstance(resource_url, str) and url_safe
-        else []
-    )
+    if resolve_dns:
+        url_safe = _is_https_ssrf_safe(
+            resource_url,
+            resolve_dns=True,
+            resolver=resolver,
+            pinned_ips=pinned_ips,
+        )
+        matched_postures = (
+            fast_guard._match_canonical_postures(canonicalize_url_for_match(resource_url))
+            if isinstance(resource_url, str) and url_safe
+            else ()
+        )
+    else:
+        url_safe, _, matched_postures = fast_guard.lookup_url(resource_url)
 
     # 2. Evaluate caller-supplied SPDX expression strictly, or default-deny when omitted
     if "license_class" in out:
@@ -360,11 +392,13 @@ def process_packet(
             spdx_known = False
             eff_class = "custom_terms"
             malformed_fields.append("license_class")
-    elif matched_entries:
-        license_expr = str(matched_entries[0]["spdx_license"]).strip()
-        own_eval = evaluate_spdx_expression(license_expr, allow_policy_aliases=False)
-        spdx_known = own_eval.spdx_known
-        eff_class = own_eval.license_class
+    elif matched_postures:
+        first_post = matched_postures[0]
+        license_expr = first_post.spdx_license
+        spdx_known = first_post.own_spdx_known
+        eff_class = ("permissive", "share_alike", "non_commercial", "custom_terms", "eval_only")[
+            first_post.own_rank
+        ]
     else:
         license_expr = "<missing>"
         spdx_known = False
@@ -397,19 +431,13 @@ def process_packet(
         eff_class = license_conj(eff_class, "custom_terms")
 
     # 4. Conjoin all matched catalog governance postures (eval_only, rag_pointer_only, non-commercial)
-    for matched_entry in matched_entries:
-        cat_eval = evaluate_spdx_expression(matched_entry["spdx_license"], allow_policy_aliases=False)
-        eff_class = license_conj(eff_class, cat_eval.license_class)
-        purposes = matched_entry["allowed_purposes"]
-        has_train_purpose = ("train_commercial" in purposes) or ("train_academic" in purposes)
-        if purposes == ["eval_only"]:
-            eff_class = license_conj(eff_class, "eval_only")
-        elif "rag_pointer_only" in purposes and not has_train_purpose:
-            eff_class = license_conj(eff_class, "custom_terms")
-        if for_training and commercial and matched_entry["commercial_use_ok"] is False:
+    ordered_classes = ("permissive", "share_alike", "non_commercial", "custom_terms", "eval_only")
+    for post in matched_postures:
+        eff_class = license_conj(eff_class, ordered_classes[post.governance_floor_rank])
+        if for_training and commercial and post.commercial_non_comm_taint:
             eff_class = license_conj(eff_class, "non_commercial")
 
-    # 4. Mirror LabAtlasLean.checkAtlasResource (with strict fail-closed malformed field reporting)
+    # 5. Mirror LabAtlasLean.checkAtlasResource (with strict fail-closed malformed field reporting)
     if malformed_fields:
         policy_violation: str | None = f"malformed_packet_fields({','.join(sorted(set(malformed_fields)))})"
     else:
@@ -423,12 +451,35 @@ def process_packet(
         )
     license_and_url_ok = policy_violation is None
 
+    cal_decision = None
+    if "calibration_manifest" in out:
+        cal_decision = verify_robot_calibration_manifest(
+            out["calibration_manifest"],
+            catalog_path=catalog_path,
+        )
+        out["calibration_verification"] = {
+            "allowed": cal_decision.allowed,
+            "status": cal_decision.status,
+            "rule_violated": cal_decision.rule_violated,
+            "deck_calibration_age_hours": cal_decision.deck_calibration_age_hours,
+            "verified_pipette_serials": list(cal_decision.verified_pipette_serials),
+            "verified_labware_ids": list(cal_decision.verified_labware_ids),
+            "manifest_sha256": cal_decision.manifest_sha256,
+        }
+
     if not license_and_url_ok:
         out["halted"] = True
         out["halt_reason"] = "L5_ATLAS_LICENSE_OR_URL_BLOCK"
     elif platform_record is None:
         out["halted"] = True
         out["halt_reason"] = "L5_ATLAS_UNKNOWN_PLATFORM"
+    elif cal_decision is not None and not cal_decision.allowed:
+        out["halted"] = True
+        out["halt_reason"] = (
+            "L5_ATLAS_CALIBRATION_SAFE_HOLD"
+            if cal_decision.status == "SAFE_HOLD"
+            else "L5_ATLAS_CALIBRATION_BLOCK"
+        )
 
     requested_modality = out.get("requested_modality") or out.get("orthogonal_modality")
     capable_modality_ids: list[str] | None = None
@@ -485,7 +536,13 @@ def process_packet(
 
     out["platform_grounding"] = grounding
 
-    status = "BLOCK" if out["halted"] else "PASS"
+    if not out["halted"]:
+        status = "PASS"
+    elif cal_decision is not None and not cal_decision.allowed and license_and_url_ok and platform_record is not None:
+        status = cal_decision.status
+    else:
+        status = "BLOCK"
+
     if not license_and_url_ok:
         summary = (
             f"Blocked resource_url={resource_url!r}, license_class={license_expr!r} "
@@ -495,6 +552,11 @@ def process_packet(
         summary = (
             f"Blocked unknown target_platform={target_platform!r} (0 matching hardware/cloud-lab profiles "
             f"across {len_entries} verified atlas records)."
+        )
+    elif cal_decision is not None and not cal_decision.allowed:
+        summary = (
+            f"{cal_decision.status} on robot calibration manifest for {target_platform!r} "
+            f"(rule={cal_decision.rule_violated}, sha256={cal_decision.manifest_sha256[:12]})."
         )
     else:
         slots_desc = (

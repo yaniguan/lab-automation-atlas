@@ -18,6 +18,7 @@ boolean resource policy (`check_atlas_resource_policy`) are verified against
 
 from __future__ import annotations
 
+import functools
 import re
 from dataclasses import dataclass
 from typing import Any, Sequence
@@ -225,18 +226,37 @@ class LicenseEvaluation:
 
 def license_rank(license_class: str) -> int:
     """Return integer rank in the 5-element bounded lattice (`0` permissive .. `4` eval_only)."""
-    if license_class not in _CLASS_TO_RANK:
+    rank = _CLASS_TO_RANK.get(license_class)
+    if rank is None:
         raise ValueError(f"Unknown license_class: {license_class!r}")
-    return _CLASS_TO_RANK[license_class]
+    return rank
+
+
+_CONJ_TABLE: dict[tuple[str, str], str] = {
+    (a, b): (a if _CLASS_TO_RANK[a] >= _CLASS_TO_RANK[b] else b)
+    for a in LICENSE_CLASSES_ORDERED
+    for b in LICENSE_CLASSES_ORDERED
+}
+_DISJ_TABLE: dict[tuple[str, str], str] = {
+    (a, b): (a if _CLASS_TO_RANK[a] <= _CLASS_TO_RANK[b] else b)
+    for a in LICENSE_CLASSES_ORDERED
+    for b in LICENSE_CLASSES_ORDERED
+}
 
 
 def license_conj(a: str, b: str) -> str:
     """Join (`⊔`) in the restrictiveness lattice: SPDX `AND` / multi-corpus derivation."""
+    res = _CONJ_TABLE.get((a, b))
+    if res is not None:
+        return res
     return a if license_rank(a) >= license_rank(b) else b
 
 
 def license_disj(a: str, b: str) -> str:
     """Meet (`⊓`) in the restrictiveness lattice: SPDX `OR` / dual-license choice."""
+    res = _DISJ_TABLE.get((a, b))
+    if res is not None:
+        return res
     return a if license_rank(a) <= license_rank(b) else b
 
 
@@ -379,6 +399,28 @@ class _Parser:
         raise SpdxParseError(f"Unexpected token {tok[1]!r} in SPDX expression {self._raw!r}")
 
 
+@functools.lru_cache(maxsize=4096)
+def _parse_spdx_cached(
+    expr_stripped: str,
+    allow_policy_aliases: bool,
+    require_uppercase_operators: bool,
+) -> SpdxExpr:
+    tokens = _tokenize_spdx(
+        expr_stripped,
+        allow_policy_aliases=allow_policy_aliases,
+        require_uppercase_operators=require_uppercase_operators,
+    )
+    ast = _Parser(tokens, expr_stripped).parse()
+    if not allow_policy_aliases and _STD_SPDX_LICENSING is not None and _LibExpressionError is not None:
+        try:
+            _STD_SPDX_LICENSING.parse(expr_stripped, validate=False)
+        except _LibExpressionError as exc:
+            raise SpdxParseError(
+                f"Rejected by license_expression cross-validator for {expr_stripped!r}: {exc}"
+            ) from exc
+    return ast
+
+
 def parse_spdx_expression(
     expr: str,
     *,
@@ -386,20 +428,16 @@ def parse_spdx_expression(
     require_uppercase_operators: bool = False,
 ) -> SpdxExpr:
     """Parse an SPDX 2.3/3.0 license expression into an AST (`SpdxLeaf`, `SpdxWith`, `SpdxAnd`, `SpdxOr`)."""
-    tokens = _tokenize_spdx(
-        expr,
-        allow_policy_aliases=allow_policy_aliases,
-        require_uppercase_operators=require_uppercase_operators,
+    if not isinstance(expr, str):
+        raise SpdxParseError("SPDX license expression must be a non-empty string.")
+    stripped = expr.strip()
+    if not stripped:
+        raise SpdxParseError("SPDX license expression must be a non-empty string.")
+    return _parse_spdx_cached(
+        stripped,
+        bool(allow_policy_aliases),
+        bool(require_uppercase_operators),
     )
-    ast = _Parser(tokens, expr).parse()
-    if not allow_policy_aliases and _STD_SPDX_LICENSING is not None and _LibExpressionError is not None:
-        try:
-            _STD_SPDX_LICENSING.parse(expr, validate=False)
-        except _LibExpressionError as exc:
-            raise SpdxParseError(
-                f"Rejected by license_expression cross-validator for {expr!r}: {exc}"
-            ) from exc
-    return ast
 
 
 def _classify_leaf_id(identifier: str, *, allow_policy_aliases: bool) -> tuple[str, bool]:
@@ -450,6 +488,44 @@ def _eval_ast(node: SpdxExpr, *, allow_policy_aliases: bool) -> tuple[str, bool]
     raise TypeError(f"Unsupported AST node: {node!r}")
 
 
+@functools.lru_cache(maxsize=4096)
+def _evaluate_spdx_cached(
+    stripped: str,
+    allow_policy_aliases: bool,
+    require_uppercase_operators: bool,
+) -> tuple[LicenseEvaluation, bool]:
+    try:
+        ast = _parse_spdx_cached(
+            stripped,
+            allow_policy_aliases,
+            require_uppercase_operators,
+        )
+    except SpdxParseError:
+        return (
+            LicenseEvaluation(
+                expression=stripped,
+                license_class="custom_terms",
+                spdx_known=False,
+                commercial_train_ok=False,
+                academic_train_ok=False,
+            ),
+            True,
+        )
+    cls, known = _eval_ast(ast, allow_policy_aliases=allow_policy_aliases)
+    if not known:
+        cls = license_conj(cls, "custom_terms")
+    return (
+        LicenseEvaluation(
+            expression=stripped,
+            license_class=cls,
+            spdx_known=known,
+            commercial_train_ok=known and is_commercial_train_ok(cls),
+            academic_train_ok=known and is_academic_train_ok(cls),
+        ),
+        False,
+    )
+
+
 def evaluate_spdx_expression(
     expr: str,
     *,
@@ -457,13 +533,7 @@ def evaluate_spdx_expression(
     require_uppercase_operators: bool = False,
 ) -> LicenseEvaluation:
     """Parse and evaluate an SPDX expression under the default-deny L5 training policy lattice."""
-    try:
-        ast = parse_spdx_expression(
-            expr,
-            allow_policy_aliases=allow_policy_aliases,
-            require_uppercase_operators=require_uppercase_operators,
-        )
-    except SpdxParseError:
+    if not isinstance(expr, str):
         return LicenseEvaluation(
             expression=str(expr),
             license_class="custom_terms",
@@ -471,17 +541,29 @@ def evaluate_spdx_expression(
             commercial_train_ok=False,
             academic_train_ok=False,
         )
-    cls, known = _eval_ast(ast, allow_policy_aliases=allow_policy_aliases)
-    # If any token in the expression was not a recognized SPDX identifier, never allow training
-    if not known:
-        cls = license_conj(cls, "custom_terms")
-    return LicenseEvaluation(
-        expression=expr.strip(),
-        license_class=cls,
-        spdx_known=known,
-        commercial_train_ok=known and is_commercial_train_ok(cls),
-        academic_train_ok=known and is_academic_train_ok(cls),
+    stripped = expr.strip()
+    if not stripped:
+        return LicenseEvaluation(
+            expression=expr,
+            license_class="custom_terms",
+            spdx_known=False,
+            commercial_train_ok=False,
+            academic_train_ok=False,
+        )
+    ev, parse_failed = _evaluate_spdx_cached(
+        stripped,
+        bool(allow_policy_aliases),
+        bool(require_uppercase_operators),
     )
+    if parse_failed and expr != stripped:
+        return LicenseEvaluation(
+            expression=expr,
+            license_class="custom_terms",
+            spdx_known=False,
+            commercial_train_ok=False,
+            academic_train_ok=False,
+        )
+    return ev
 
 
 def check_atlas_resource_policy(
