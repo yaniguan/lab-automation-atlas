@@ -51,6 +51,9 @@ _SPDX_EQUIV_ALIASES: dict[str, str] = {
     "lgpl-3.0": "lgpl-3.0-only",
     "cc0": "cc0-1.0",
     "cc-by": "cc-by-4.0",
+    "mit-license": "mit",
+    "apache-2.0-license": "apache-2.0",
+    "bsd-3-clause-license": "bsd-3-clause",
 }
 
 

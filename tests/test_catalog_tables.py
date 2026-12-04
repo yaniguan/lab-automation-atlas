@@ -48,16 +48,17 @@ def test_readme_and_package_resources_byte_for_byte_sync() -> None:
 
 
 def test_software_spdx_licenses_and_non_osi_flags() -> None:
-    """Issue #9: Verify all 14 software entries have SPDX licenses, evidence URLs, and OSI flags."""
+    """Issue #9: Verify all 15 software entries have SPDX licenses, evidence URLs, and OSI flags."""
     catalog = load_catalog()
     software = [e for e in catalog["entries"] if e["category"] == "software"]
-    assert len(software) == 14
+    assert len(software) == 15
     by_id = {e["id"]: e for e in software}
 
     assert by_id["opentrons-python-api-v2"]["spdx_license"] == "Apache-2.0"
     assert by_id["pylabrobot"]["spdx_license"] == "MIT"
     assert by_id["or-tools"]["spdx_license"] == "Apache-2.0"
     assert by_id["bluesky"]["spdx_license"] == "BSD-3-Clause"
+    assert by_id["alabos"]["spdx_license"] == "MIT"
     assert by_id["pyjobshop"]["spdx_license"] == "MIT"
     assert by_id["lerobot"]["spdx_license"] == "Apache-2.0"
     assert by_id["xdl-generation"]["osi_approved"] is False
