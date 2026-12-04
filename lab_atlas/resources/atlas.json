@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "atlas_name": "lab-automation-atlas",
-  "last_verified": "2026-11-27",
+  "last_verified": "2026-12-04",
   "categories": [
     {
       "id": "autolab_sibling",
@@ -1906,7 +1906,8 @@
         "Modular SDL Instruments"
       ],
       "protocol_formats": [
-        "Bluesky RunEngine Plans"
+        "Bluesky RunEngine Plans",
+        "Bluesky Event-Model JSONL"
       ],
       "has_simulator": true,
       "allowed_purposes": [
@@ -1916,7 +1917,10 @@
       "contamination_warning": null,
       "huggingface_id": null,
       "doi": null,
-      "tasks": [],
+      "tasks": [
+        "instrument_orchestration",
+        "event_stream_logging"
+      ],
       "record_count": null,
       "last_checked": "2026-11-18",
       "hardware_capabilities": {
@@ -2091,6 +2095,46 @@
       ],
       "record_count": null,
       "last_checked": "2026-11-27"
+    },
+    {
+      "id": "alabos",
+      "name": "AlabOS (A-Lab Operating System)",
+      "category": "software",
+      "role": "Autonomous Laboratory Operating System task DAG scheduler, device reservation manager, and MongoDB execution state-history logger",
+      "layer": null,
+      "maintenance_status": "active",
+      "spdx_license": "MIT",
+      "osi_approved": true,
+      "license_evidence": "https://github.com/CederGroupHub/alabos/blob/main/LICENSE",
+      "commercial_use_ok": true,
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/CederGroupHub/alabos"
+        }
+      ],
+      "supported_hardware": [
+        "Modular SDL Instruments",
+        "ROS2 Workcells"
+      ],
+      "protocol_formats": [
+        "AlabOS Task DAG Python/JSON"
+      ],
+      "has_simulator": true,
+      "allowed_purposes": [
+        "tool_integration"
+      ],
+      "scraping_policy": "git_or_hf_download",
+      "contamination_warning": null,
+      "huggingface_id": null,
+      "doi": "10.1038/s41586-023-06734-w",
+      "tasks": [
+        "task_dag_scheduling",
+        "device_reservation_logging",
+        "workcell_state_tracking"
+      ],
+      "record_count": null,
+      "last_checked": "2026-12-04"
     },
     {
       "id": "open-reaction-database",
@@ -3723,6 +3767,417 @@
       ],
       "record_count": "1,500 real-world annotated images + 15,300 synthetic multi-layer transparent-object scenes",
       "last_checked": "2026-11-27"
+    },
+    {
+      "id": "chemotion-files-eln",
+      "name": "Chemotion Files ELN Archival Logs",
+      "category": "dataset",
+      "role": "Chemotion Electronic Lab Notebook (ELN) archival sample, container hierarchy, research plan, and element-klass revision logs (Case 001 & Case 002)",
+      "layer": null,
+      "maintenance_status": "active",
+      "spdx_license": "CC-BY-4.0",
+      "osi_approved": false,
+      "license_evidence": "https://zenodo.org/records/10577628",
+      "commercial_use_ok": true,
+      "links": [
+        {
+          "label": "Zenodo Case 001",
+          "url": "https://zenodo.org/records/10577628"
+        },
+        {
+          "label": "Zenodo Case 002",
+          "url": "https://zenodo.org/records/10890293"
+        }
+      ],
+      "supported_hardware": [],
+      "protocol_formats": [
+        "Chemotion ELN export.json",
+        "SVG Molecule/Sample Attachments"
+      ],
+      "has_simulator": null,
+      "analytical_modalities": [
+        "NMR",
+        "FTIR",
+        "LC-MS"
+      ],
+      "allowed_purposes": [
+        "train_commercial",
+        "train_academic",
+        "eval_only"
+      ],
+      "scraping_policy": "git_or_hf_download",
+      "contamination_warning": null,
+      "huggingface_id": null,
+      "doi": "10.5281/zenodo.10577628",
+      "tasks": [
+        "eln_revision_tracking",
+        "sample_lineage_audit",
+        "bench_operation_extraction"
+      ],
+      "record_count": "2 full Chemotion ELN export archives (Case 001 & Case 002; samples, containers, molecules, reactions, research plans)",
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "chemotion-repository-reactions",
+      "name": "Chemotion Repository Public Reactions",
+      "category": "dataset",
+      "role": "Chemotion Repository public ELN reaction submission and curation logs with queued_at, doi_reg_at, published_at timestamps, RInChI keys, and analytical dataset counts (mixed CC-BY-4.0/CC-BY-SA-4.0 records typed conservatively as CC-BY-SA-4.0)",
+      "layer": null,
+      "maintenance_status": "active",
+      "spdx_license": "CC-BY-SA-4.0",
+      "osi_approved": false,
+      "license_evidence": "https://www.chemotion-repository.net/api/v1/public/reactions",
+      "commercial_use_ok": true,
+      "links": [
+        {
+          "label": "API",
+          "url": "https://www.chemotion-repository.net/api/v1/public/reactions"
+        },
+        {
+          "label": "Repository",
+          "url": "https://www.chemotion-repository.net/"
+        }
+      ],
+      "supported_hardware": [],
+      "protocol_formats": [
+        "Chemotion REST JSON",
+        "JSON-LD",
+        "RInChI"
+      ],
+      "has_simulator": null,
+      "analytical_modalities": [
+        "NMR",
+        "FTIR",
+        "LC-MS"
+      ],
+      "allowed_purposes": [
+        "train_academic",
+        "eval_only"
+      ],
+      "scraping_policy": "public_api_rate_limited",
+      "contamination_warning": "Mixed CC-BY-4.0 and CC-BY-SA-4.0 reaction records; treat aggregate corpus conservatively as share-alike CC-BY-SA-4.0 and exclude from unencumbered commercial weight training unless filtered per-record to CC-BY-4.0.",
+      "huggingface_id": null,
+      "doi": null,
+      "tasks": [
+        "eln_curation_latency_modeling",
+        "reaction_provenance_audit",
+        "rinchi_synthesis_extraction"
+      ],
+      "record_count": "13,500+ curated public ELN reactions with attached analytical records",
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "chemputer-modular-xdl-logs",
+      "name": "Chemputer Modular Robot XDL & Topology Logs",
+      "category": "dataset",
+      "role": "Cronin Group programmable modular chemical robot hardware topology JSON graphs (valves, pumps, reactors, separators) and XDL synthesis operation scripts",
+      "layer": null,
+      "maintenance_status": "active",
+      "spdx_license": "CC-BY-4.0",
+      "osi_approved": false,
+      "license_evidence": "https://zenodo.org/records/15080399",
+      "commercial_use_ok": true,
+      "links": [
+        {
+          "label": "Zenodo",
+          "url": "https://zenodo.org/records/15080399"
+        }
+      ],
+      "supported_hardware": [
+        "Chemputer Modular Synthesis"
+      ],
+      "protocol_formats": [
+        "XDL XML",
+        "Chemputer Graph JSON"
+      ],
+      "has_simulator": null,
+      "analytical_modalities": [
+        "NMR"
+      ],
+      "allowed_purposes": [
+        "train_commercial",
+        "train_academic",
+        "eval_only"
+      ],
+      "scraping_policy": "git_or_hf_download",
+      "contamination_warning": null,
+      "huggingface_id": null,
+      "doi": "10.5281/zenodo.15080399",
+      "tasks": [
+        "xdl_synthesis_compilation",
+        "workcell_topology_scheduling",
+        "fluidic_routing_verification"
+      ],
+      "record_count": "3 full Chemputer hardware topology JSON graphs and 4 multi-step molecular-machine XDL synthesis procedures",
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "sdl-thinfilm-campaign-logs",
+      "name": "SDL Thin-Film Alloy Optimization Campaign Logs",
+      "category": "dataset",
+      "role": "Self-Driving Lab thin-film electrodeposition optimization campaign logs with timestamped gantry and syringe-pump command traces (LOG_Campaign1.txt), Bayesian optimization trajectories, and CP/EIS/LPR electrochemical telemetry",
+      "layer": null,
+      "maintenance_status": "active",
+      "spdx_license": "CC-BY-4.0",
+      "osi_approved": false,
+      "license_evidence": "https://zenodo.org/records/16901298",
+      "commercial_use_ok": true,
+      "links": [
+        {
+          "label": "Zenodo",
+          "url": "https://zenodo.org/records/16901298"
+        }
+      ],
+      "supported_hardware": [
+        "Modular SDL Instruments"
+      ],
+      "protocol_formats": [
+        "SDL Controller TXT Log",
+        "Electrochemical CSV"
+      ],
+      "has_simulator": null,
+      "allowed_purposes": [
+        "train_commercial",
+        "train_academic",
+        "eval_only"
+      ],
+      "scraping_policy": "git_or_hf_download",
+      "contamination_warning": null,
+      "huggingface_id": null,
+      "doi": "10.5281/zenodo.16901298",
+      "tasks": [
+        "sdl_closed_loop_optimization",
+        "pump_gantry_timing_extraction",
+        "electrochemical_campaign_replay"
+      ],
+      "record_count": "2 autonomous BO campaigns (~960 run files across CP, EIS, LPR cells and serial controller logs)",
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "sdl-aunp-autonomous-logs",
+      "name": "KIST Autonomous AuNP Synthesis Operation Logs",
+      "category": "dataset",
+      "role": "KIST autonomous gold nanoparticle synthesis JSON operation logs recording robot arm (dsr01), dispenser, heater-stirrer commands, job waiting/turnaround timestamps, active-learning surrogate metadata, and inline UV-Vis absorbance spectra",
+      "layer": null,
+      "maintenance_status": "active",
+      "spdx_license": "CC-BY-4.0",
+      "osi_approved": false,
+      "license_evidence": "https://zenodo.org/records/17786205",
+      "commercial_use_ok": true,
+      "links": [
+        {
+          "label": "Zenodo",
+          "url": "https://zenodo.org/records/17786205"
+        }
+      ],
+      "supported_hardware": [
+        "Modular SDL Instruments"
+      ],
+      "protocol_formats": [
+        "Autonomous Synthesis JSON",
+        "UV-Vis Absorbance Spectrum"
+      ],
+      "has_simulator": null,
+      "analytical_modalities": [
+        "UV-Vis"
+      ],
+      "allowed_purposes": [
+        "train_commercial",
+        "train_academic",
+        "eval_only"
+      ],
+      "scraping_policy": "git_or_hf_download",
+      "contamination_warning": null,
+      "huggingface_id": null,
+      "doi": "10.5281/zenodo.17786205",
+      "tasks": [
+        "autonomous_nanoparticle_synthesis",
+        "active_learning_campaign_replay",
+        "execution_to_spectrum_attribution"
+      ],
+      "record_count": "119 real autonomous synthesis job logs (69 TrainSet_withAL + 50 eval_set JSON runs with UV-Vis spectra)",
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "scatterlab-sdl-campaign",
+      "name": "ScatterLab Autonomous Nanoparticle Scattering Campaign",
+      "category": "dataset",
+      "role": "Closed-loop robotic nanoparticle synthesis and total-scattering pair-distribution-function (tsPDF) active-learning campaign history",
+      "layer": null,
+      "maintenance_status": "active",
+      "spdx_license": "Apache-2.0",
+      "osi_approved": true,
+      "license_evidence": "https://github.com/AndySAnker/scatterlab-2026-tspdf-target-scattering/blob/main/LICENSE",
+      "commercial_use_ok": true,
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AndySAnker/scatterlab-2026-tspdf-target-scattering"
+        }
+      ],
+      "supported_hardware": [
+        "Modular SDL Instruments",
+        "EPICS Beamlines"
+      ],
+      "protocol_formats": [
+        "CSV Campaign Log",
+        "Python BO Trajectory"
+      ],
+      "has_simulator": null,
+      "analytical_modalities": [
+        "XRD",
+        "SAXS_WAXS"
+      ],
+      "allowed_purposes": [
+        "train_commercial",
+        "train_academic",
+        "eval_only"
+      ],
+      "scraping_policy": "git_or_hf_download",
+      "contamination_warning": null,
+      "huggingface_id": null,
+      "doi": null,
+      "tasks": [
+        "target_scattering_optimization",
+        "sdl_active_learning",
+        "nanoparticle_synthesis_planning"
+      ],
+      "record_count": "Multi-campaign closed-loop robotic synthesis and X-ray scattering trajectories",
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "indpensim-fermentation-logs",
+      "name": "IndPenSim 100-Batch Industrial Bioreactor Logs",
+      "category": "dataset",
+      "role": "100-batch industrial-scale fed-batch penicillin fermentation operation and inline Raman spectroscopy telemetry logs spanning recipe-driven, operator-controlled, Raman APC, and fault-injected batches (91-100)",
+      "layer": null,
+      "maintenance_status": "active",
+      "spdx_license": "CC-BY-4.0",
+      "osi_approved": false,
+      "license_evidence": "https://data.mendeley.com/datasets/pdnjz7zz5x/1",
+      "commercial_use_ok": true,
+      "links": [
+        {
+          "label": "Mendeley Data",
+          "url": "https://data.mendeley.com/datasets/pdnjz7zz5x/1"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.17632/pdnjz7zz5x.1"
+        }
+      ],
+      "supported_hardware": [],
+      "protocol_formats": [
+        "Bioprocess Batch CSV",
+        "Raman Time-Series CSV"
+      ],
+      "has_simulator": true,
+      "analytical_modalities": [
+        "Raman"
+      ],
+      "allowed_purposes": [
+        "train_commercial",
+        "train_academic",
+        "eval_only"
+      ],
+      "scraping_policy": "git_or_hf_download",
+      "contamination_warning": null,
+      "huggingface_id": null,
+      "doi": "10.17632/pdnjz7zz5x.1",
+      "tasks": [
+        "bioprocess_fault_detection",
+        "raman_soft_sensing",
+        "batch_control_regime_modeling"
+      ],
+      "record_count": "100 industrial fermentation batches (batches 1-90 normal across 3 control regimes; batches 91-100 process faults)",
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "indpensim-bench",
+      "name": "IndPenSim-Bench Fault-Tolerant Raman Soft-Sensing",
+      "category": "dataset",
+      "role": "Curated fault-tolerant inline Raman soft-sensing and bioprocess state estimation benchmark across industrial penicillin fermentation control regimes",
+      "layer": null,
+      "maintenance_status": "active",
+      "spdx_license": "Apache-2.0",
+      "osi_approved": true,
+      "license_evidence": "https://zenodo.org/records/24544536",
+      "commercial_use_ok": true,
+      "links": [
+        {
+          "label": "Zenodo",
+          "url": "https://zenodo.org/records/24544536"
+        }
+      ],
+      "supported_hardware": [],
+      "protocol_formats": [
+        "Parquet/CSV Bioprocess Splits"
+      ],
+      "has_simulator": null,
+      "analytical_modalities": [
+        "Raman"
+      ],
+      "allowed_purposes": [
+        "train_commercial",
+        "train_academic",
+        "eval_only"
+      ],
+      "scraping_policy": "git_or_hf_download",
+      "contamination_warning": null,
+      "huggingface_id": null,
+      "doi": "10.5281/zenodo.24544536",
+      "tasks": [
+        "fault_tolerant_soft_sensing",
+        "ood_regime_generalization",
+        "raman_chemometrics"
+      ],
+      "record_count": "100-batch benchmark splits across recipe, operator, APC, and fault-injected fermentation regimes",
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "plateshuttle-workcell-logs",
+      "name": "PlateShuttle Automated Microplate Workcell Logs",
+      "category": "dataset",
+      "role": "Automated microplate shuttle, incubator, and liquid-handling workcell execution and device-transfer operation logs (bioinfo-tsukuba/PlateShuttle)",
+      "layer": null,
+      "maintenance_status": "active",
+      "spdx_license": "MIT",
+      "osi_approved": true,
+      "license_evidence": "https://zenodo.org/records/15357369",
+      "commercial_use_ok": true,
+      "links": [
+        {
+          "label": "Zenodo",
+          "url": "https://zenodo.org/records/15357369"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/bioinfo-tsukuba/PlateShuttle"
+        }
+      ],
+      "supported_hardware": [
+        "Modular SDL Instruments"
+      ],
+      "protocol_formats": [
+        "Workcell Transfer Log CSV/JSON"
+      ],
+      "has_simulator": true,
+      "allowed_purposes": [
+        "train_commercial",
+        "train_academic",
+        "eval_only"
+      ],
+      "scraping_policy": "git_or_hf_download",
+      "contamination_warning": null,
+      "huggingface_id": null,
+      "doi": "10.5281/zenodo.15357369",
+      "tasks": [
+        "workcell_transfer_scheduling",
+        "robot_runlog_anomaly_detection",
+        "microplate_shuttle_orchestration"
+      ],
+      "record_count": "Release v1.0.0 workcell controller and microplate transfer execution logs",
+      "last_checked": "2026-12-04"
     },
     {
       "id": "labutopia",
