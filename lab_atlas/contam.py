@@ -1,0 +1,221 @@
+"""Content-level contamination scan for ``eval_only`` benchmarks (#40).
+
+The URL gate in :mod:`lab_atlas.fast_guard` only sees where a row claims to
+come from. This module looks at what the row says. For each ``eval_only``
+entry it builds a fingerprint index from locally provided benchmark text and
+scans candidate rows in three hashing tiers:
+
+``canary``
+    a known canary string (for example a benchmark GUID) appears in the row.
+``exact``
+    the normalized row text hashes to a benchmark item.
+``ngram``
+    the row shares at least one word ``ngram_n``-gram (default 13) with a
+    benchmark item.
+``minhash``
+    the MinHash estimate of word-shingle Jaccard similarity to some benchmark
+    item is at least ``minhash_threshold`` (default 0.5, 128 permutations,
+    LSH banding for candidate retrieval). The default shingle is a single word
+    (bag-of-words Jaccard): on the trap benchmark in
+    ``scripts/bench_contamination.py`` longer shingles lost most light-edit
+    traps at threshold 0.5 (see ``results/contamination_traps.json``).
+
+A semantic tier (embedding retrieval plus a judge model) is intentionally not
+part of this module: it needs model weights and is left to offline tooling.
+
+The module is pure standard library. Benchmark data is never bundled; callers
+pass their own local copies.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from typing import Any, Iterable, Mapping, Sequence
+
+_MERSENNE_61 = (1 << 61) - 1
+_MAX_HASH = (1 << 32) - 1
+_WORD_RE = re.compile(r"[a-z0-9]+")
+
+TIERS: tuple[str, ...] = ("canary", "exact", "ngram", "minhash")
+
+
+def normalize(text: str) -> str:
+    """NFKC, lowercase, keep alphanumeric word tokens separated by one space."""
+    text = unicodedata.normalize("NFKC", text or "").lower()
+    return " ".join(_WORD_RE.findall(text))
+
+
+def _h64(token: str) -> int:
+    return int.from_bytes(hashlib.blake2b(token.encode("utf-8"), digest_size=8).digest(), "little")
+
+
+def word_shingles(norm: str, n: int) -> set[int]:
+    """Hashed word ``n``-grams of normalized text (one shingle if shorter than n)."""
+    words = norm.split()
+    if not words:
+        return set()
+    if len(words) <= n:
+        return {_h64(" ".join(words))}
+    return {_h64(" ".join(words[i : i + n])) for i in range(len(words) - n + 1)}
+
+
+class MinHasher:
+    """Universal-hash MinHash over 64-bit shingle hashes."""
+
+    def __init__(self, num_perm: int = 128, seed: int = 1) -> None:
+        if num_perm <= 0:
+            raise ValueError("num_perm must be positive")
+        self.num_perm = num_perm
+        coeffs = []
+        state = seed
+        for _ in range(num_perm):
+            state = _h64(f"perm:{seed}:{state}")
+            a = (state % (_MERSENNE_61 - 1)) + 1
+            state = _h64(f"perm-b:{seed}:{state}")
+            b = state % _MERSENNE_61
+            coeffs.append((a, b))
+        self._coeffs = tuple(coeffs)
+
+    def signature(self, shingles: Iterable[int]) -> tuple[int, ...]:
+        sh = list(shingles)
+        if not sh:
+            return (_MAX_HASH,) * self.num_perm
+        return tuple(min(((a * x + b) % _MERSENNE_61) & _MAX_HASH for x in sh) for a, b in self._coeffs)
+
+    @staticmethod
+    def jaccard(sig_a: Sequence[int], sig_b: Sequence[int]) -> float:
+        if len(sig_a) != len(sig_b) or not sig_a:
+            raise ValueError("signatures must be non-empty and equal length")
+        return sum(1 for x, y in zip(sig_a, sig_b) if x == y) / len(sig_a)
+
+
+@dataclass(frozen=True)
+class ContentMatch:
+    """A content hit: which tier fired, against which entry and item."""
+
+    tier: str
+    entry_id: str
+    item_index: int
+    score: float
+
+
+@dataclass
+class ContentIndex:
+    """Fingerprint index over local copies of ``eval_only`` benchmark items."""
+
+    ngram_n: int = 13
+    minhash_shingle_n: int = 1
+    num_perm: int = 128
+    bands: int = 32
+    minhash_threshold: float = 0.5
+    seed: int = 1
+    canaries: dict[str, str] = field(default_factory=dict)  # canary -> entry_id
+
+    def __post_init__(self) -> None:
+        if self.num_perm % self.bands:
+            raise ValueError("num_perm must be divisible by bands")
+        self._rows = self.num_perm // self.bands
+        self._hasher = MinHasher(self.num_perm, self.seed)
+        self._items: list[tuple[str, tuple[int, ...]]] = []  # (entry_id, signature)
+        self._exact: dict[str, int] = {}
+        self._ngrams: dict[int, int] = {}
+        self._lsh: list[dict[tuple[int, ...], list[int]]] = [dict() for _ in range(self.bands)]
+
+    def __len__(self) -> int:
+        return len(self._items)
+
+    def add_canary(self, canary: str, entry_id: str) -> None:
+        if not canary.strip():
+            raise ValueError("empty canary")
+        self.canaries[canary.strip().lower()] = entry_id
+
+    def add(self, entry_id: str, text: str) -> int:
+        norm = normalize(text)
+        if not norm:
+            raise ValueError("benchmark item has no text")
+        idx = len(self._items)
+        sig = self._hasher.signature(word_shingles(norm, self.minhash_shingle_n))
+        self._items.append((entry_id, sig))
+        self._exact.setdefault(hashlib.sha256(norm.encode()).hexdigest(), idx)
+        if len(norm.split()) >= self.ngram_n:
+            for g in word_shingles(norm, self.ngram_n):
+                self._ngrams.setdefault(g, idx)
+        for b in range(self.bands):
+            key = sig[b * self._rows : (b + 1) * self._rows]
+            self._lsh[b].setdefault(key, []).append(idx)
+        return idx
+
+    def add_many(self, entry_id: str, texts: Iterable[str]) -> int:
+        n = 0
+        for t in texts:
+            self.add(entry_id, t)
+            n += 1
+        return n
+
+    def scan(self, text: str, tiers: Sequence[str] = TIERS) -> ContentMatch | None:
+        """Return the first tier (in ``TIERS`` order) that matches, else ``None``."""
+        unknown = set(tiers) - set(TIERS)
+        if unknown:
+            raise ValueError(f"unknown tiers: {sorted(unknown)}")
+        raw = (text or "").lower()
+        if "canary" in tiers:
+            for canary, eid in self.canaries.items():
+                if canary in raw:
+                    return ContentMatch("canary", eid, -1, 1.0)
+        norm = normalize(text)
+        if not norm:
+            return None
+        if "exact" in tiers:
+            hit = self._exact.get(hashlib.sha256(norm.encode()).hexdigest())
+            if hit is not None:
+                return ContentMatch("exact", self._items[hit][0], hit, 1.0)
+        if "ngram" in tiers and len(norm.split()) >= self.ngram_n:
+            for g in word_shingles(norm, self.ngram_n):
+                hit = self._ngrams.get(g)
+                if hit is not None:
+                    return ContentMatch("ngram", self._items[hit][0], hit, 1.0)
+        if "minhash" in tiers and self._items:
+            sig = self._hasher.signature(word_shingles(norm, self.minhash_shingle_n))
+            cands: set[int] = set()
+            for b in range(self.bands):
+                cands.update(self._lsh[b].get(sig[b * self._rows : (b + 1) * self._rows], ()))
+            best, best_j = -1, 0.0
+            for c in cands:
+                j = MinHasher.jaccard(sig, self._items[c][1])
+                if j > best_j:
+                    best, best_j = c, j
+            if best >= 0 and best_j >= self.minhash_threshold:
+                return ContentMatch("minhash", self._items[best][0], best, best_j)
+        return None
+
+
+@dataclass(frozen=True)
+class CombinedVerdict:
+    """URL gate verdict plus content verdict for one training row."""
+
+    allowed: bool
+    url_allowed: bool
+    url_violation: str | None
+    content_match: ContentMatch | None
+
+
+def audit_row_with_content(
+    guard: Any, index: ContentIndex, row: Mapping[str, Any], *, text_key: str = "text"
+) -> CombinedVerdict:
+    """A row is allowed only when both the URL gate and the content gate pass it."""
+    verdict = guard.audit_row(row)
+    match = index.scan(str(row.get(text_key) or "")) if row.get("for_training", True) else None
+    return CombinedVerdict(
+        allowed=bool(verdict.allowed) and match is None,
+        url_allowed=bool(verdict.allowed),
+        url_violation=verdict.policy_violation,
+        content_match=match,
+    )
+
+
+def eval_only_entry_ids(catalog: Mapping[str, Any]) -> list[str]:
+    """Ids of catalog entries whose only allowed purpose is ``eval_only``."""
+    return [e["id"] for e in catalog["entries"] if list(e.get("allowed_purposes") or []) == ["eval_only"]]

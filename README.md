@@ -23,6 +23,15 @@ lab-atlas inspect bioprobench --json
 lab-atlas export --format yaml
 python scripts/sync_catalog.py --check
 
+# Export the 29 dataset entries as Croissant 1.0 JSON-LD (eval_only flag and
+# contamination warning in the atlas: namespace); validate with mlcroissant and
+# diff licenses against upstream Hugging Face Croissant records
+lab-atlas export --format croissant
+python scripts/export_croissant.py --json-out results/croissant_export.json --fetch-upstream
+
+# Content-level eval_only contamination scan (canary, exact hash, 13-gram, MinHash)
+python scripts/bench_contamination.py --json-out results/contamination_traps.json
+
 # Run offline Markdown/SSRF/local-path checks and unit tests
 python scripts/check_links.py --offline
 pytest
