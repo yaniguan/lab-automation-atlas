@@ -1,0 +1,2146 @@
+{
+  "schema_version": "formal-papers-autolab-summary/v1",
+  "upstream": {
+    "github_org": "google-deepmind",
+    "core_repo": "google-deepmind/formal-papers",
+    "docs_data_url": "https://google-deepmind.github.io/formal-papers/data/",
+    "wrapper_spdx_license": "Apache-2.0",
+    "pinned_tag": "v4.36.0",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "released_manifest_sha256": "425015e1bafce7e208bf3dbe02e98205f6d9fc61696bc246c75424f177744a36",
+    "built_at": "2026-12-07T17:17:02Z",
+    "fnv1a_sharding": {
+      "offset_basis": 2166136261,
+      "prime": 16777619,
+      "abs_buckets": 4096,
+      "catalog_shards": 16
+    }
+  },
+  "corpus_totals": {
+    "released_opensource_papers": 24205,
+    "approx_total_works": 28000,
+    "defined_period_repositories": 42,
+    "released_period_repositories": 23,
+    "paperlib_module_count": 84032,
+    "megatheorem_axiom_count": 3579,
+    "lean_declaration_count": 12489984,
+    "total_theorem_count": 6195477,
+    "total_lean_files": 204468,
+    "total_papers_loc": 180998880,
+    "total_paperlib_loc": 79911532,
+    "autolab_utilizable_papers": 9532,
+    "autolab_utilizable_theorems": 2687320
+  },
+  "governance_posture": {
+    "wrapper_spdx_license": "Apache-2.0",
+    "standard_lean_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_license_counts_raw": {
+      "CC BY 4.0": 22288,
+      "CC0 1.0": 1289,
+      "CC BY 3.0": 518,
+      "Public Domain": 110
+    },
+    "source_license_counts_spdx": {
+      "CC-BY-4.0": 22288,
+      "CC0-1.0": 1289,
+      "CC-BY-3.0": 518,
+      "Public-Domain-CC0-Equivalent": 110
+    },
+    "axiom_tier_counts": {
+      "standard": 5053,
+      "megatheorems": 82,
+      "notes": 19070
+    },
+    "errata_and_disproof_counts": {
+      "standard_zero_errata_papers": 5053,
+      "megatheorem_backed_papers": 82,
+      "megatheorems_zero_errata_papers": 15,
+      "megatheorems_with_errata_papers": 67,
+      "has_errata_papers": 19137,
+      "is_disproof_papers": 17899,
+      "non_disproof_errata_papers": 1238
+    }
+  },
+  "period_repositories": [
+    {
+      "repo_name": "formal-papers-2026",
+      "count": 4746,
+      "loc": 35352955,
+      "opensource_count": 4746
+    },
+    {
+      "repo_name": "formal-papers-2025",
+      "count": 4146,
+      "loc": 31240251,
+      "opensource_count": 4146
+    },
+    {
+      "repo_name": "formal-papers-2024",
+      "count": 3976,
+      "loc": 30329948,
+      "opensource_count": 3976
+    },
+    {
+      "repo_name": "formal-papers-2023",
+      "count": 3550,
+      "loc": 26693139,
+      "opensource_count": 3550
+    },
+    {
+      "repo_name": "formal-papers-2022",
+      "count": 3007,
+      "loc": 22414401,
+      "opensource_count": 3007
+    },
+    {
+      "repo_name": "formal-papers-2021",
+      "count": 2627,
+      "loc": 19664657,
+      "opensource_count": 2627
+    },
+    {
+      "repo_name": "formal-papers-2020",
+      "count": 690,
+      "loc": 4952181,
+      "opensource_count": 690
+    },
+    {
+      "repo_name": "formal-papers-2019",
+      "count": 300,
+      "loc": 2291574,
+      "opensource_count": 300
+    },
+    {
+      "repo_name": "formal-papers-2018",
+      "count": 208,
+      "loc": 1526344,
+      "opensource_count": 208
+    },
+    {
+      "repo_name": "formal-papers-2017",
+      "count": 142,
+      "loc": 1041587,
+      "opensource_count": 142
+    },
+    {
+      "repo_name": "formal-papers-2016",
+      "count": 119,
+      "loc": 785375,
+      "opensource_count": 119
+    },
+    {
+      "repo_name": "formal-papers-2015",
+      "count": 138,
+      "loc": 999695,
+      "opensource_count": 138
+    },
+    {
+      "repo_name": "formal-papers-2014",
+      "count": 120,
+      "loc": 862777,
+      "opensource_count": 120
+    },
+    {
+      "repo_name": "formal-papers-2013",
+      "count": 106,
+      "loc": 602900,
+      "opensource_count": 106
+    },
+    {
+      "repo_name": "formal-papers-2012",
+      "count": 96,
+      "loc": 569691,
+      "opensource_count": 96
+    },
+    {
+      "repo_name": "formal-papers-2011",
+      "count": 58,
+      "loc": 387760,
+      "opensource_count": 58
+    },
+    {
+      "repo_name": "formal-papers-2010",
+      "count": 69,
+      "loc": 564012,
+      "opensource_count": 69
+    },
+    {
+      "repo_name": "formal-papers-2009",
+      "count": 58,
+      "loc": 408768,
+      "opensource_count": 58
+    },
+    {
+      "repo_name": "formal-papers-2008",
+      "count": 40,
+      "loc": 259790,
+      "opensource_count": 40
+    },
+    {
+      "repo_name": "formal-papers-2007",
+      "count": 3,
+      "loc": 10720,
+      "opensource_count": 3
+    },
+    {
+      "repo_name": "formal-papers-2006",
+      "count": 2,
+      "loc": 15718,
+      "opensource_count": 2
+    },
+    {
+      "repo_name": "formal-papers-2005",
+      "count": 2,
+      "loc": 13897,
+      "opensource_count": 2
+    },
+    {
+      "repo_name": "formal-papers-2004",
+      "count": 2,
+      "loc": 10740,
+      "opensource_count": 2
+    }
+  ],
+  "autolab_5_domain_buckets": {
+    "1_chem_qbio_biophys": {
+      "categories": [
+        "physics.chem-ph",
+        "physics.bio-ph",
+        "physics.med-ph",
+        "physics.atom-ph",
+        "q-bio.MN",
+        "q-bio.BM",
+        "q-bio.CB",
+        "q-bio.QM",
+        "q-bio.PE",
+        "q-bio.NC",
+        "q-bio.TO",
+        "q-bio.GN"
+      ],
+      "paper_count": 129,
+      "theorem_count": 36029,
+      "loc_sum": 869528,
+      "standard_zero_errata_count": 24,
+      "megatheorems_count": 0,
+      "has_errata_count": 105,
+      "is_disproof_count": 99,
+      "category_paper_counts": {
+        "physics.chem-ph": 7,
+        "physics.bio-ph": 4,
+        "physics.med-ph": 3,
+        "physics.atom-ph": 1,
+        "q-bio.MN": 7,
+        "q-bio.BM": 3,
+        "q-bio.CB": 4,
+        "q-bio.QM": 9,
+        "q-bio.PE": 71,
+        "q-bio.NC": 15,
+        "q-bio.TO": 3,
+        "q-bio.GN": 2
+      },
+      "top_paperlib_modules": [
+        "PaperLib.Analysis.ODE.PlanarEquilibrium",
+        "PaperLib.Analysis.ODE.AutonomousFlow",
+        "PaperLib.Analysis.ODE.LyapunovComparison",
+        "PaperLib.Analysis.ODE.CompactExit",
+        "PaperLib.Analysis.ODE.NonlinearComparison",
+        "PaperLib.Analysis.ODE.MassAction",
+        "PaperLib.Analysis.SpecialFunctions.UpperIncompleteGamma",
+        "PaperLib.Analysis.ODE.PlanarStability"
+      ]
+    },
+    "2_materials_condmat_fluid_comp": {
+      "categories": [
+        "cond-mat.mtrl-sci",
+        "cond-mat.soft",
+        "cond-mat.stat-mech",
+        "cond-mat.mes-hall",
+        "cond-mat.dis-nn",
+        "cond-mat.str-el",
+        "cond-mat.supr-con",
+        "cond-mat.quant-gas",
+        "physics.flu-dyn",
+        "physics.comp-ph",
+        "physics.class-ph",
+        "physics.optics",
+        "physics.app-ph",
+        "math-ph",
+        "nlin.CD",
+        "nlin.PS",
+        "nlin.SI",
+        "nlin.AO"
+      ],
+      "paper_count": 792,
+      "theorem_count": 242702,
+      "loc_sum": 6501464,
+      "standard_zero_errata_count": 101,
+      "megatheorems_count": 2,
+      "has_errata_count": 691,
+      "is_disproof_count": 665,
+      "category_paper_counts": {
+        "cond-mat.mtrl-sci": 6,
+        "cond-mat.soft": 12,
+        "cond-mat.stat-mech": 101,
+        "cond-mat.mes-hall": 16,
+        "cond-mat.dis-nn": 14,
+        "cond-mat.str-el": 9,
+        "cond-mat.supr-con": 3,
+        "cond-mat.quant-gas": 2,
+        "physics.flu-dyn": 51,
+        "physics.comp-ph": 15,
+        "physics.class-ph": 11,
+        "physics.optics": 14,
+        "physics.app-ph": 6,
+        "math-ph": 404,
+        "nlin.CD": 27,
+        "nlin.PS": 14,
+        "nlin.SI": 70,
+        "nlin.AO": 17
+      },
+      "top_paperlib_modules": [
+        "PaperLib.Analysis.Matrix.ContinuumStrain",
+        "PaperLib.Analysis.PDE.IncompressibleFluid",
+        "PaperLib.Analysis.Elasticity.WalpoleProjector",
+        "PaperLib.Analysis.Matrix.SpectralStepsize",
+        "PaperLib.Analysis.KineticTransport.MaxwellianBGK",
+        "PaperLib.Geometry.DifferentialGeometry.FrenetSerretMatrix",
+        "PaperLib.NumericalAnalysis.LinearAlgebra.RandomizedSketching",
+        "PaperLib.Analysis.ODE.Wronskian"
+      ]
+    },
+    "3_optimization_control_robotics": {
+      "categories": [
+        "math.OC",
+        "eess.SY",
+        "cs.RO",
+        "cs.MA",
+        "cs.SY"
+      ],
+      "paper_count": 2783,
+      "theorem_count": 762761,
+      "loc_sum": 20079227,
+      "standard_zero_errata_count": 376,
+      "megatheorems_count": 1,
+      "has_errata_count": 2407,
+      "is_disproof_count": 2315,
+      "category_paper_counts": {
+        "math.OC": 2446,
+        "eess.SY": 283,
+        "cs.RO": 39,
+        "cs.MA": 15
+      },
+      "top_paperlib_modules": [
+        "PaperLib.Optimization.FirstOrder.Smoothness",
+        "PaperLib.LinearAlgebra.Matrix.GeneralizedInverse",
+        "PaperLib.Optimization.Control.StateRollout",
+        "PaperLib.Optimization.Control.DiscreteLyapunov.Stein",
+        "PaperLib.LinearAlgebra.Matrix.Kronecker",
+        "PaperLib.Analysis.Matrix.HermitianInverse",
+        "PaperLib.Analysis.ODE.AutonomousFlow",
+        "PaperLib.Optimization.TrustRegion.ProjectedGradient"
+      ]
+    },
+    "4_ml_conformal_stats_prob": {
+      "categories": [
+        "cs.LG",
+        "stat.ML",
+        "math.ST",
+        "stat.ME",
+        "stat.CO",
+        "stat.AP",
+        "stat.OT",
+        "math.PR",
+        "cs.AI",
+        "physics.data-an"
+      ],
+      "paper_count": 2791,
+      "theorem_count": 748445,
+      "loc_sum": 23380385,
+      "standard_zero_errata_count": 527,
+      "megatheorems_count": 5,
+      "has_errata_count": 2263,
+      "is_disproof_count": 2146,
+      "category_paper_counts": {
+        "cs.LG": 878,
+        "stat.ML": 196,
+        "math.ST": 499,
+        "stat.ME": 188,
+        "stat.CO": 28,
+        "stat.AP": 20,
+        "stat.OT": 7,
+        "math.PR": 896,
+        "cs.AI": 74,
+        "physics.data-an": 5
+      },
+      "top_paperlib_modules": [
+        "PaperLib.Optimization.FirstOrder.Smoothness",
+        "PaperLib.Probability.CentralLimitTheorem.PolyaSlutsky",
+        "PaperLib.InformationTheory.Entropy.Shannon",
+        "PaperLib.Combinatorics.Digraph.Acyclic",
+        "PaperLib.Analysis.Matrix.SingularSubspacePerturbation",
+        "PaperLib.Probability.ProbabilityMassFunction.Basic",
+        "PaperLib.Analysis.Matrix.SpectralFunction",
+        "PaperLib.Analysis.GibbsMeasuresAs.LogSumExp"
+      ]
+    },
+    "5_formal_logic_verification_alg": {
+      "categories": [
+        "cs.LO",
+        "math.LO",
+        "cs.PL",
+        "cs.FL",
+        "cs.DS",
+        "cs.DM",
+        "cs.SC",
+        "math.NA"
+      ],
+      "paper_count": 3037,
+      "theorem_count": 897383,
+      "loc_sum": 23580562,
+      "standard_zero_errata_count": 664,
+      "megatheorems_count": 6,
+      "has_errata_count": 2372,
+      "is_disproof_count": 2179,
+      "category_paper_counts": {
+        "cs.LO": 386,
+        "math.LO": 309,
+        "cs.PL": 42,
+        "cs.FL": 108,
+        "cs.DS": 460,
+        "cs.DM": 127,
+        "cs.SC": 32,
+        "math.NA": 1573
+      },
+      "top_paperlib_modules": [
+        "PaperLib.NumericalAnalysis.LinearAlgebra.LeastSquares",
+        "PaperLib.NumericalAnalysis.FiniteDifference.DirichletLaplacian",
+        "PaperLib.Analysis.Matrix.HermitianInverse",
+        "PaperLib.Combinatorics.Digraph.Connectivity",
+        "PaperLib.NumericalAnalysis.FiniteElement.ConformingMesh.UniformPlanar",
+        "PaperLib.Analysis.PDE.BoxSineBasis",
+        "PaperLib.LinearAlgebra.Matrix.Woodbury",
+        "PaperLib.Analysis.Convex.FenchelRockafellar"
+      ]
+    }
+  },
+  "autolab_7_layers_and_domains": [
+    {
+      "layer_id": "L6_Epistemic",
+      "display_name": "L6 Epistemic",
+      "aliases": [
+        "l6",
+        "l6_epistemic",
+        "epistemic",
+        "hypothesis",
+        "conformal",
+        "bayesian"
+      ],
+      "autolab_repos": [
+        "lab-ask-why",
+        "lab-decide",
+        "YLM"
+      ],
+      "bucket_ids": [
+        "4_ml_conformal_stats_prob"
+      ],
+      "primary_categories": [
+        "stat.ML",
+        "math.ST",
+        "stat.ME",
+        "cs.AI",
+        "math.PR",
+        "physics.data-an"
+      ],
+      "paperlib_modules": [
+        "PaperLib.Probability.Coupling.MaximalCoupling",
+        "PaperLib.Statistics.HighDimensional.SparseRegression",
+        "PaperLib.InformationTheory.Entropy.Shannon",
+        "PaperLib.Probability.Moments.Cumulant",
+        "PaperLib.Probability.Independence.BorelCantelli"
+      ],
+      "utilization_role": "Split-conformal coverage bounds, Bayesian experimental design, causal identifiability, and epistemic formalizability routing.",
+      "paper_count": 1858,
+      "theorem_count": 515846,
+      "standard_zero_errata_count": 346,
+      "has_errata_count": 1511,
+      "is_disproof_count": 1424
+    },
+    {
+      "layer_id": "L5_Executive_Scheduling",
+      "display_name": "L5 Executive/Scheduling",
+      "aliases": [
+        "l5",
+        "l5_executive_scheduling",
+        "executive",
+        "scheduling",
+        "procurement"
+      ],
+      "autolab_repos": [
+        "lab-automation-atlas",
+        "labshift",
+        "buy-or-make"
+      ],
+      "bucket_ids": [
+        "3_optimization_control_robotics",
+        "5_formal_logic_verification_alg"
+      ],
+      "primary_categories": [
+        "math.OC",
+        "cs.DS",
+        "cs.DM",
+        "cs.MA"
+      ],
+      "paperlib_modules": [
+        "PaperLib.Optimization.TrustRegion.ProjectedGradient",
+        "PaperLib.Optimization.FirstOrder.Smoothness",
+        "PaperLib.Combinatorics.Digraph.Acyclic",
+        "PaperLib.Order.Lattice"
+      ],
+      "utilization_role": "Job-shop workcell scheduling, bounded SPDX license-lattice verification, and make-vs-buy retrosynthetic DAG optimization.",
+      "paper_count": 3048,
+      "theorem_count": 807791,
+      "standard_zero_errata_count": 518,
+      "has_errata_count": 2529,
+      "is_disproof_count": 2404
+    },
+    {
+      "layer_id": "L4_Twin_Verification",
+      "display_name": "L4 Twin/Verification",
+      "aliases": [
+        "l4",
+        "l4_twin_verification",
+        "twin",
+        "verification",
+        "formal_verification"
+      ],
+      "autolab_repos": [
+        "lab-verify",
+        "lab-rehearsal",
+        "lab-attrib",
+        "WignerFlow"
+      ],
+      "bucket_ids": [
+        "5_formal_logic_verification_alg",
+        "2_materials_condmat_fluid_comp"
+      ],
+      "primary_categories": [
+        "cs.LO",
+        "math.LO",
+        "cs.PL",
+        "cs.FL",
+        "math.NA"
+      ],
+      "paperlib_modules": [
+        "PaperLib.ModelTheory.Decidability.ProofSystem",
+        "PaperLib.NumericalAnalysis.ModelReduction.Deim",
+        "PaperLib.LinearAlgebra.Matrix.GeneralizedInverse",
+        "PaperLib.Analysis.PDE.IncompressibleFluid"
+      ],
+      "utilization_role": "Lean 4 kernel proof checking, decidable protocol invariants, NNLS spectral attribution bounds, and digital-twin PDE certificates.",
+      "paper_count": 2418,
+      "theorem_count": 759544,
+      "standard_zero_errata_count": 472,
+      "has_errata_count": 1946,
+      "is_disproof_count": 1799
+    },
+    {
+      "layer_id": "L3_Post_Training",
+      "display_name": "L3 Post-Training",
+      "aliases": [
+        "l3",
+        "l3_post_training",
+        "post_training",
+        "posttrain",
+        "rlvr"
+      ],
+      "autolab_repos": [
+        "labbench-posttrain",
+        "twinstep",
+        "labfill"
+      ],
+      "bucket_ids": [
+        "4_ml_conformal_stats_prob",
+        "5_formal_logic_verification_alg"
+      ],
+      "primary_categories": [
+        "cs.LG",
+        "stat.CO",
+        "stat.AP",
+        "cs.SC"
+      ],
+      "paperlib_modules": [
+        "PaperLib.Optimization.FirstOrder.ConvexGradient",
+        "PaperLib.Optimization.FirstOrder.StrongSmooth",
+        "PaperLib.InformationTheory.Entropy.ConditionalPolymatroid",
+        "PaperLib.Analysis.Matrix.SingularSubspacePerturbation"
+      ],
+      "utilization_role": "Obstruction-aware RLVR reward shaping, formal counterexample mining from errata/disproof notes, and prefix-rollback Try-Again decoding.",
+      "paper_count": 958,
+      "theorem_count": 238915,
+      "standard_zero_errata_count": 191,
+      "has_errata_count": 767,
+      "is_disproof_count": 735
+    },
+    {
+      "layer_id": "L2_L1_L0_Embodied_Robotics",
+      "display_name": "L2/L1/L0 Embodied & Robotics",
+      "aliases": [
+        "l2",
+        "l1",
+        "l0",
+        "l2_l1_l0_embodied_robotics",
+        "embodied",
+        "robotics"
+      ],
+      "autolab_repos": [
+        "assayfold",
+        "lab-ears",
+        "ouroboros-ocsr",
+        "stepbot",
+        "lab-hands",
+        "lab-feet",
+        "equivariant-gpu-lab"
+      ],
+      "bucket_ids": [
+        "3_optimization_control_robotics"
+      ],
+      "primary_categories": [
+        "cs.RO",
+        "eess.SY",
+        "cs.SY"
+      ],
+      "paperlib_modules": [
+        "PaperLib.Optimization.Control.StateRollout",
+        "PaperLib.Optimization.Control.DiscreteLyapunov.Stein",
+        "PaperLib.Optimization.Control.Controllability.Basic",
+        "PaperLib.Analysis.ODE.LyapunovComparison",
+        "PaperLib.Geometry.DifferentialGeometry.ParametricSurface.Basic"
+      ],
+      "utilization_role": "Discrete Lyapunov stability certificates, liquid-handler state rollouts, SE(3)/equivariant kinematics, and closed-loop sensor interlocks.",
+      "paper_count": 322,
+      "theorem_count": 85473,
+      "standard_zero_errata_count": 39,
+      "has_errata_count": 283,
+      "is_disproof_count": 272
+    },
+    {
+      "layer_id": "Computational_Chemistry_Materials",
+      "display_name": "Computational Chemistry & Materials",
+      "aliases": [
+        "chem",
+        "materials",
+        "computational_chemistry_materials",
+        "chemistry_materials",
+        "condmat"
+      ],
+      "autolab_repos": [
+        "WignerFlow",
+        "equivariant-gpu-lab",
+        "lab-rehearsal",
+        "lab-attrib"
+      ],
+      "bucket_ids": [
+        "1_chem_qbio_biophys",
+        "2_materials_condmat_fluid_comp"
+      ],
+      "primary_categories": [
+        "physics.chem-ph",
+        "physics.atom-ph",
+        "cond-mat.mtrl-sci",
+        "cond-mat.soft",
+        "cond-mat.stat-mech",
+        "cond-mat.mes-hall",
+        "cond-mat.str-el",
+        "physics.flu-dyn",
+        "physics.comp-ph"
+      ],
+      "paperlib_modules": [
+        "PaperLib.Analysis.ODE.MassAction",
+        "PaperLib.Analysis.Matrix.ContinuumStrain",
+        "PaperLib.Analysis.ODE.Floquet",
+        "PaperLib.Analysis.PDE.IncompressibleFluid",
+        "PaperLib.Analysis.EllipticBoundarySystems.KornElasticity"
+      ],
+      "utilization_role": "Thermodynamic Wegscheider-Hess cycle closure, continuum strain & elasticity, Floquet quantum transport, and microfluidic flow bounds.",
+      "paper_count": 218,
+      "theorem_count": 60820,
+      "standard_zero_errata_count": 37,
+      "has_errata_count": 181,
+      "is_disproof_count": 172
+    },
+    {
+      "layer_id": "Quantitative_Biology_Reaction_Networks",
+      "display_name": "Quantitative Biology & Reaction Networks",
+      "aliases": [
+        "qbio",
+        "biology",
+        "quantitative_biology_reaction_networks",
+        "reaction_networks"
+      ],
+      "autolab_repos": [
+        "assayfold",
+        "stepbot",
+        "lab-ask-why",
+        "lab-ears"
+      ],
+      "bucket_ids": [
+        "1_chem_qbio_biophys"
+      ],
+      "primary_categories": [
+        "q-bio.MN",
+        "q-bio.BM",
+        "q-bio.CB",
+        "q-bio.QM",
+        "q-bio.PE",
+        "q-bio.NC",
+        "q-bio.TO",
+        "q-bio.GN",
+        "physics.bio-ph",
+        "physics.med-ph"
+      ],
+      "paperlib_modules": [
+        "PaperLib.CategoryTheory.HigherDimensional.StructuredCospan",
+        "PaperLib.Algebra.Semiring.Provenance",
+        "PaperLib.Probability.LevyProcess.ConvSemigroup",
+        "PaperLib.Analysis.ODE.PlanarEquilibrium",
+        "PaperLib.Analysis.ODE.CompactExit"
+      ],
+      "utilization_role": "Compositional reaction-network cospans, mass-action equilibrium stability, provenance semirings, and empirical wet-lab boundary detection.",
+      "paper_count": 121,
+      "theorem_count": 33267,
+      "standard_zero_errata_count": 21,
+      "has_errata_count": 100,
+      "is_disproof_count": 94
+    }
+  ],
+  "autolab_repo_flagships": {
+    "auto-lab": {
+      "layer": "Hub",
+      "preferred_categories": [
+        "cs.RO",
+        "cs.LO",
+        "stat.ML"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Optimization.Control.StateRollout",
+        "PaperLib.ModelTheory.Decidability.ProofSystem"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2609.21580",
+          "arxiv_id": "2609.21580",
+          "title": "Tilt as a Certified Resource: Preserving Motor Wrench-Rate Authority on Articulated Multirotors",
+          "primary_category": "cs.RO",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2609.21580/",
+          "repo_path": "formal-papers-2026/arxiv/2609.21580",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 340,
+          "loc": 6185,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.LinearAlgebra.Matrix.Woodbury",
+            "PaperLib.Analysis.ODE.LyapunovComparison",
+            "PaperLib.Optimization.NonlinearProgramming.KarushKuhnTucker",
+            "PaperLib.Analysis.ODE.CompactExit"
+          ]
+        },
+        {
+          "slug": "arxiv-2410.08653",
+          "arxiv_id": "2410.08653",
+          "title": "From gymnastics to virtual nonholonomic constraints: energy injection, dissipation, and regulation for the acrobot",
+          "primary_category": "cs.RO",
+          "repo_name": "formal-papers-2024",
+          "repo_subdir": "arxiv/2410.08653/",
+          "repo_path": "formal-papers-2024/arxiv/2410.08653",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 684,
+          "loc": 14979,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 5,
+          "paperlib_modules": [
+            "PaperLib.Analysis.ODE.AutonomousFlow",
+            "PaperLib.Geometry.Manifold.EmbeddedSubmanifold.Basic",
+            "PaperLib.Geometry.Euclidean.AnnularSector",
+            "PaperLib.NumericalAnalysis.LinearAlgebra.RankReduction.UnitarySVD"
+          ]
+        }
+      ]
+    },
+    "lab-ask-why": {
+      "layer": "L6",
+      "preferred_categories": [
+        "stat.ML",
+        "math.ST",
+        "q-bio.QM"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Probability.Coupling.MaximalCoupling",
+        "PaperLib.Statistics.HighDimensional.SparseRegression"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2610.33516",
+          "arxiv_id": "2610.33516",
+          "title": "Affine-invariant Cubic Newton with Weak Learners",
+          "primary_category": "stat.ML",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2610.33516/",
+          "repo_path": "formal-papers-2026/arxiv/2610.33516",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 601,
+          "loc": 12395,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Analysis.SpecialFunctions.Polygamma",
+            "PaperLib.Analysis.Convex.HessianTaylor"
+          ]
+        },
+        {
+          "slug": "arxiv-2508.16485",
+          "arxiv_id": "2508.16485",
+          "title": "Underdamped Langevin MCMC with third order convergence",
+          "primary_category": "stat.ML",
+          "repo_name": "formal-papers-2025",
+          "repo_subdir": "arxiv/2508.16485/",
+          "repo_path": "formal-papers-2025/arxiv/2508.16485",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 791,
+          "loc": 31967,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 11,
+          "paperlib_modules": [
+            "PaperLib.Optimization.FirstOrder.Smoothness",
+            "PaperLib.Optimization.FirstOrder.ConvexGradient",
+            "PaperLib.Optimization.FirstOrder.StrongSmooth",
+            "PaperLib.Analysis.Matrix.DissipativeExponential"
+          ]
+        }
+      ]
+    },
+    "lab-decide": {
+      "layer": "L6",
+      "preferred_categories": [
+        "math.ST",
+        "stat.ME",
+        "math.OC"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.InformationTheory.Entropy.Shannon",
+        "PaperLib.Probability.Moments.Cumulant"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2605.12720",
+          "arxiv_id": "2605.12720",
+          "title": "Optimal sequential tests yield log-optimal e-processes",
+          "primary_category": "math.ST",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2605.12720/",
+          "repo_path": "formal-papers-2026/arxiv/2605.12720",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 290,
+          "loc": 6829,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Statistics.Sequential.WaldIdentity",
+            "PaperLib.Statistics.Sequential.EProcess"
+          ]
+        },
+        {
+          "slug": "arxiv-2605.02248",
+          "arxiv_id": "2605.02248",
+          "title": "Statistics of a multi-factor function from its Fourier transform",
+          "primary_category": "math.ST",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2605.02248/",
+          "repo_path": "formal-papers-2026/arxiv/2605.02248",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 665,
+          "loc": 11886,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 4,
+          "paperlib_modules": [
+            "PaperLib.Combinatorics.GraphMinor.Subdivision.Subcubic",
+            "PaperLib.Statistics.Nonparametric.HigherMoments",
+            "PaperLib.Analysis.Fourier.FiniteAbelian"
+          ]
+        }
+      ]
+    },
+    "YLM": {
+      "layer": "L6",
+      "preferred_categories": [
+        "cs.AI",
+        "cs.LO",
+        "stat.ML"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.InformationTheory.Entropy.Shannon",
+        "PaperLib.ModelTheory.Decidability.ProofSystem"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2610.33516",
+          "arxiv_id": "2610.33516",
+          "title": "Affine-invariant Cubic Newton with Weak Learners",
+          "primary_category": "stat.ML",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2610.33516/",
+          "repo_path": "formal-papers-2026/arxiv/2610.33516",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 601,
+          "loc": 12395,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Analysis.SpecialFunctions.Polygamma",
+            "PaperLib.Analysis.Convex.HessianTaylor"
+          ]
+        },
+        {
+          "slug": "arxiv-2105.14463",
+          "arxiv_id": "2105.14463",
+          "title": "Approximate Implication with d-Separation",
+          "primary_category": "cs.AI",
+          "repo_name": "formal-papers-2021",
+          "repo_subdir": "arxiv/2105.14463/",
+          "repo_path": "formal-papers-2021/arxiv/2105.14463",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 141,
+          "loc": 4958,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 4,
+          "paperlib_modules": [
+            "PaperLib.InformationTheory.Entropy.Shannon",
+            "PaperLib.InformationTheory.Entropy.Polymatroid",
+            "PaperLib.Probability.GraphicalModel.BayesianNetwork",
+            "PaperLib.Probability.GraphicalModel.Graphoid"
+          ]
+        }
+      ]
+    },
+    "lab-automation-atlas": {
+      "layer": "L5",
+      "preferred_categories": [
+        "cs.LO",
+        "cs.DM",
+        "cs.PL"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Combinatorics.Digraph.Acyclic",
+        "PaperLib.Algebra.Semiring.Provenance"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2108.06015",
+          "arxiv_id": "2108.06015",
+          "title": "Natural Deduction Calculus for First-Order Logic",
+          "primary_category": "cs.LO",
+          "repo_name": "formal-papers-2021",
+          "repo_subdir": "arxiv/2108.06015/",
+          "repo_path": "formal-papers-2021/arxiv/2108.06015",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 223,
+          "loc": 4884,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.ModelTheory.Decidability.ProofSystem"
+          ]
+        },
+        {
+          "slug": "arxiv-2105.00188",
+          "arxiv_id": "2105.00188",
+          "title": "lr-Multisemigroups and Modal Convolution Algebras",
+          "primary_category": "cs.LO",
+          "repo_name": "formal-papers-2021",
+          "repo_subdir": "arxiv/2105.00188/",
+          "repo_path": "formal-papers-2021/arxiv/2105.00188",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 1251,
+          "loc": 19013,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 14,
+          "paperlib_modules": [
+            "PaperLib.Combinatorics.Digraph.Acyclic",
+            "PaperLib.Algebra.Semiring.Provenance"
+          ]
+        }
+      ]
+    },
+    "labshift": {
+      "layer": "L5",
+      "preferred_categories": [
+        "math.OC",
+        "cs.DS",
+        "cs.MA"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Optimization.TrustRegion.ProjectedGradient",
+        "PaperLib.Combinatorics.Digraph.Acyclic"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2006.06782",
+          "arxiv_id": "2006.06782",
+          "title": "Convergence Analysis of Accelerated Stochastic Gradient Descent Under the Growth Condition",
+          "primary_category": "math.OC",
+          "repo_name": "formal-papers-2020",
+          "repo_subdir": "arxiv/2006.06782/",
+          "repo_path": "formal-papers-2020/arxiv/2006.06782",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 498,
+          "loc": 14715,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Optimization.FirstOrder.Smoothness",
+            "PaperLib.Optimization.FirstOrder.StrongSmooth",
+            "PaperLib.Optimization.SecondOrder.SecondOrderStationarity",
+            "PaperLib.Optimization.FirstOrder.Katyusha"
+          ]
+        },
+        {
+          "slug": "arxiv-2208.06444",
+          "arxiv_id": "2208.06444",
+          "title": "A Successive Linear Relaxation Method for MINLPs with Multivariate Lipschitz Continuous Nonlinearities",
+          "primary_category": "math.OC",
+          "repo_name": "formal-papers-2022",
+          "repo_subdir": "arxiv/2208.06444/",
+          "repo_path": "formal-papers-2022/arxiv/2208.06444",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 643,
+          "loc": 11782,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 5,
+          "paperlib_modules": [
+            "PaperLib.Optimization.Convex.PolyhedralErrorBound"
+          ]
+        }
+      ]
+    },
+    "buy-or-make": {
+      "layer": "L5",
+      "preferred_categories": [
+        "physics.chem-ph",
+        "math.OC",
+        "cs.DM"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Analysis.ODE.MassAction",
+        "PaperLib.Optimization.FirstOrder.Smoothness"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2609.14378",
+          "arxiv_id": "2609.14378",
+          "title": "From Transition-State Geometry to Gap Times: What Lagrangian Betweenness Measures in Chemical Reaction Dynamics",
+          "primary_category": "physics.chem-ph",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2609.14378/",
+          "repo_path": "formal-papers-2026/arxiv/2609.14378",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 435,
+          "loc": 6718,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Analysis.Matrix.SingularSubspacePerturbation",
+            "PaperLib.Analysis.Matrix.WeightedNorm",
+            "PaperLib.Analysis.ODE.Floquet",
+            "PaperLib.Analysis.ODE.HurwitzISS"
+          ]
+        },
+        {
+          "slug": "arxiv-2506.16420",
+          "arxiv_id": "2506.16420",
+          "title": "Critical point search and linear response theory for computing electronic excitation energies of molecular systems. Part I: General framework, application to Hartree-Fock and DFT",
+          "primary_category": "physics.chem-ph",
+          "repo_name": "formal-papers-2025",
+          "repo_subdir": "arxiv/2506.16420/",
+          "repo_path": "formal-papers-2025/arxiv/2506.16420",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 896,
+          "loc": 26166,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 1,
+          "paperlib_modules": [
+            "PaperLib.Analysis.Matrix.Interlacing",
+            "PaperLib.Analysis.Matrix.SymplecticEigenvalues",
+            "PaperLib.Topology.Grassmannian.GapMetric"
+          ]
+        }
+      ]
+    },
+    "lab-verify": {
+      "layer": "L4",
+      "preferred_categories": [
+        "cs.LO",
+        "math.LO",
+        "cs.PL"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.ModelTheory.Decidability.ProofSystem",
+        "PaperLib.Combinatorics.Digraph.Acyclic"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2108.06015",
+          "arxiv_id": "2108.06015",
+          "title": "Natural Deduction Calculus for First-Order Logic",
+          "primary_category": "cs.LO",
+          "repo_name": "formal-papers-2021",
+          "repo_subdir": "arxiv/2108.06015/",
+          "repo_path": "formal-papers-2021/arxiv/2108.06015",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 223,
+          "loc": 4884,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.ModelTheory.Decidability.ProofSystem"
+          ]
+        },
+        {
+          "slug": "arxiv-2311.15861",
+          "arxiv_id": "2311.15861",
+          "title": "Multi-representation associated to the numbering of a subbasis and formal inclusion relations",
+          "primary_category": "math.LO",
+          "repo_name": "formal-papers-2023",
+          "repo_subdir": "arxiv/2311.15861/",
+          "repo_path": "formal-papers-2023/arxiv/2311.15861",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 575,
+          "loc": 14366,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 3,
+          "paperlib_modules": [
+            "PaperLib.Computability.ComputableAnalysis.EffectiveEncoding",
+            "PaperLib.Computability.Halting.Completeness",
+            "PaperLib.Computability.ComputableAnalysis.CauchyReal",
+            "PaperLib.Computability.TuringDegree.SingleOracle.Use.Basic"
+          ]
+        }
+      ]
+    },
+    "lab-rehearsal": {
+      "layer": "L4",
+      "preferred_categories": [
+        "physics.chem-ph",
+        "physics.flu-dyn",
+        "cond-mat.mtrl-sci"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Analysis.PDE.IncompressibleFluid",
+        "PaperLib.Analysis.ODE.MassAction"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2609.14378",
+          "arxiv_id": "2609.14378",
+          "title": "From Transition-State Geometry to Gap Times: What Lagrangian Betweenness Measures in Chemical Reaction Dynamics",
+          "primary_category": "physics.chem-ph",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2609.14378/",
+          "repo_path": "formal-papers-2026/arxiv/2609.14378",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 435,
+          "loc": 6718,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Analysis.Matrix.SingularSubspacePerturbation",
+            "PaperLib.Analysis.Matrix.WeightedNorm",
+            "PaperLib.Analysis.ODE.Floquet",
+            "PaperLib.Analysis.ODE.HurwitzISS"
+          ]
+        },
+        {
+          "slug": "arxiv-2506.16420",
+          "arxiv_id": "2506.16420",
+          "title": "Critical point search and linear response theory for computing electronic excitation energies of molecular systems. Part I: General framework, application to Hartree-Fock and DFT",
+          "primary_category": "physics.chem-ph",
+          "repo_name": "formal-papers-2025",
+          "repo_subdir": "arxiv/2506.16420/",
+          "repo_path": "formal-papers-2025/arxiv/2506.16420",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 896,
+          "loc": 26166,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 1,
+          "paperlib_modules": [
+            "PaperLib.Analysis.Matrix.Interlacing",
+            "PaperLib.Analysis.Matrix.SymplecticEigenvalues",
+            "PaperLib.Topology.Grassmannian.GapMetric"
+          ]
+        }
+      ]
+    },
+    "lab-attrib": {
+      "layer": "L4",
+      "preferred_categories": [
+        "math.NA",
+        "stat.ME",
+        "cond-mat.mtrl-sci"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.LinearAlgebra.Matrix.GeneralizedInverse",
+        "PaperLib.NumericalAnalysis.ModelReduction.Deim"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2609.38871",
+          "arxiv_id": "2609.38871",
+          "title": "A Kernel-Aware Two-Grid Preconditioner for Cell-Centered Nearly Incompressible Elasticity",
+          "primary_category": "math.NA",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2609.38871/",
+          "repo_path": "formal-papers-2026/arxiv/2609.38871",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 545,
+          "loc": 14902,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.NumericalAnalysis.SaddlePoint.BlockMatrix",
+            "PaperLib.Analysis.Elasticity.WalpoleProjector",
+            "PaperLib.Analysis.CalculusOfVariations.RankOneConvex",
+            "PaperLib.NumericalAnalysis.LinearAlgebra.AdditiveSchwarz"
+          ]
+        },
+        {
+          "slug": "arxiv-2406.05028",
+          "arxiv_id": "2406.05028",
+          "title": "Goal-Oriented Error Estimation and Adaptivity for Stochastic Collocation FEM",
+          "primary_category": "math.NA",
+          "repo_name": "formal-papers-2024",
+          "repo_subdir": "arxiv/2406.05028/",
+          "repo_path": "formal-papers-2024/arxiv/2406.05028",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 774,
+          "loc": 17052,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 3,
+          "paperlib_modules": [
+            "PaperLib.NumericalAnalysis.FiniteElement.Galerkin",
+            "PaperLib.NumericalAnalysis.Approximation.BernsteinEllipse",
+            "PaperLib.NumericalAnalysis.FiniteElement.ConformingMesh.UniformPlanar",
+            "PaperLib.Analysis.Sobolev.Duality.Riesz"
+          ]
+        }
+      ]
+    },
+    "WignerFlow": {
+      "layer": "L4",
+      "preferred_categories": [
+        "physics.chem-ph",
+        "physics.comp-ph",
+        "cond-mat.stat-mech"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Analysis.ODE.Floquet",
+        "PaperLib.Analysis.Matrix.ContinuumStrain"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2609.14378",
+          "arxiv_id": "2609.14378",
+          "title": "From Transition-State Geometry to Gap Times: What Lagrangian Betweenness Measures in Chemical Reaction Dynamics",
+          "primary_category": "physics.chem-ph",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2609.14378/",
+          "repo_path": "formal-papers-2026/arxiv/2609.14378",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 435,
+          "loc": 6718,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Analysis.Matrix.SingularSubspacePerturbation",
+            "PaperLib.Analysis.Matrix.WeightedNorm",
+            "PaperLib.Analysis.ODE.Floquet",
+            "PaperLib.Analysis.ODE.HurwitzISS"
+          ]
+        },
+        {
+          "slug": "arxiv-2506.16420",
+          "arxiv_id": "2506.16420",
+          "title": "Critical point search and linear response theory for computing electronic excitation energies of molecular systems. Part I: General framework, application to Hartree-Fock and DFT",
+          "primary_category": "physics.chem-ph",
+          "repo_name": "formal-papers-2025",
+          "repo_subdir": "arxiv/2506.16420/",
+          "repo_path": "formal-papers-2025/arxiv/2506.16420",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 896,
+          "loc": 26166,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 1,
+          "paperlib_modules": [
+            "PaperLib.Analysis.Matrix.Interlacing",
+            "PaperLib.Analysis.Matrix.SymplecticEigenvalues",
+            "PaperLib.Topology.Grassmannian.GapMetric"
+          ]
+        }
+      ]
+    },
+    "labbench-posttrain": {
+      "layer": "L3",
+      "preferred_categories": [
+        "cs.LG",
+        "stat.ML",
+        "cs.LO"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Optimization.FirstOrder.ConvexGradient",
+        "PaperLib.Optimization.FirstOrder.StrongSmooth"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2605.10288",
+          "arxiv_id": "2605.10288",
+          "title": "BROS: Bias-Corrected Randomized Subspaces for Memory-Efficient Single-Loop Bilevel Optimization",
+          "primary_category": "cs.LG",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2605.10288/",
+          "repo_path": "formal-papers-2026/arxiv/2605.10288",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 913,
+          "loc": 20969,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Optimization.FirstOrder.Smoothness",
+            "PaperLib.Probability.StochasticApproximation.VarianceReduction",
+            "PaperLib.Probability.StochasticApproximation.RandomizedStopping",
+            "PaperLib.MeasureTheory.Geometric.GrassmannianMeasure"
+          ]
+        },
+        {
+          "slug": "arxiv-2306.00196",
+          "arxiv_id": "2306.00196",
+          "title": "Restless Bandits with Average Reward: Breaking the Uniform Global Attractor Assumption",
+          "primary_category": "cs.LG",
+          "repo_name": "formal-papers-2023",
+          "repo_subdir": "arxiv/2306.00196/",
+          "repo_path": "formal-papers-2023/arxiv/2306.00196",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 824,
+          "loc": 17772,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 3,
+          "paperlib_modules": [
+            "PaperLib.Probability.MarkovChain.FiniteMixing",
+            "PaperLib.Probability.MarkovProcess.MatrixUniformization",
+            "PaperLib.Probability.CoveringHittingTimes.TailBounds",
+            "PaperLib.Probability.Decision.MarkovDecisionProcess.UnichainLP"
+          ]
+        }
+      ]
+    },
+    "twinstep": {
+      "layer": "L3",
+      "preferred_categories": [
+        "cs.LG",
+        "eess.SY",
+        "cs.RO"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Optimization.Control.StateRollout",
+        "PaperLib.Optimization.FirstOrder.Smoothness"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2605.10288",
+          "arxiv_id": "2605.10288",
+          "title": "BROS: Bias-Corrected Randomized Subspaces for Memory-Efficient Single-Loop Bilevel Optimization",
+          "primary_category": "cs.LG",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2605.10288/",
+          "repo_path": "formal-papers-2026/arxiv/2605.10288",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 913,
+          "loc": 20969,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Optimization.FirstOrder.Smoothness",
+            "PaperLib.Probability.StochasticApproximation.VarianceReduction",
+            "PaperLib.Probability.StochasticApproximation.RandomizedStopping",
+            "PaperLib.MeasureTheory.Geometric.GrassmannianMeasure"
+          ]
+        },
+        {
+          "slug": "arxiv-2306.00196",
+          "arxiv_id": "2306.00196",
+          "title": "Restless Bandits with Average Reward: Breaking the Uniform Global Attractor Assumption",
+          "primary_category": "cs.LG",
+          "repo_name": "formal-papers-2023",
+          "repo_subdir": "arxiv/2306.00196/",
+          "repo_path": "formal-papers-2023/arxiv/2306.00196",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 824,
+          "loc": 17772,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 3,
+          "paperlib_modules": [
+            "PaperLib.Probability.MarkovChain.FiniteMixing",
+            "PaperLib.Probability.MarkovProcess.MatrixUniformization",
+            "PaperLib.Probability.CoveringHittingTimes.TailBounds",
+            "PaperLib.Probability.Decision.MarkovDecisionProcess.UnichainLP"
+          ]
+        }
+      ]
+    },
+    "labfill": {
+      "layer": "L3",
+      "preferred_categories": [
+        "stat.CO",
+        "cs.LG",
+        "stat.AP"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Statistics.HighDimensional.SparseRegression",
+        "PaperLib.Probability.Coupling.MaximalCoupling"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2605.10288",
+          "arxiv_id": "2605.10288",
+          "title": "BROS: Bias-Corrected Randomized Subspaces for Memory-Efficient Single-Loop Bilevel Optimization",
+          "primary_category": "cs.LG",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2605.10288/",
+          "repo_path": "formal-papers-2026/arxiv/2605.10288",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 913,
+          "loc": 20969,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Optimization.FirstOrder.Smoothness",
+            "PaperLib.Probability.StochasticApproximation.VarianceReduction",
+            "PaperLib.Probability.StochasticApproximation.RandomizedStopping",
+            "PaperLib.MeasureTheory.Geometric.GrassmannianMeasure"
+          ]
+        },
+        {
+          "slug": "arxiv-2306.00196",
+          "arxiv_id": "2306.00196",
+          "title": "Restless Bandits with Average Reward: Breaking the Uniform Global Attractor Assumption",
+          "primary_category": "cs.LG",
+          "repo_name": "formal-papers-2023",
+          "repo_subdir": "arxiv/2306.00196/",
+          "repo_path": "formal-papers-2023/arxiv/2306.00196",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 824,
+          "loc": 17772,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 3,
+          "paperlib_modules": [
+            "PaperLib.Probability.MarkovChain.FiniteMixing",
+            "PaperLib.Probability.MarkovProcess.MatrixUniformization",
+            "PaperLib.Probability.CoveringHittingTimes.TailBounds",
+            "PaperLib.Probability.Decision.MarkovDecisionProcess.UnichainLP"
+          ]
+        }
+      ]
+    },
+    "assayfold": {
+      "layer": "L2",
+      "preferred_categories": [
+        "q-bio.MN",
+        "physics.chem-ph",
+        "q-bio.BM"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.CategoryTheory.HigherDimensional.StructuredCospan",
+        "PaperLib.Algebra.Semiring.Provenance"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2512.06294",
+          "arxiv_id": "2512.06294",
+          "title": "Interpretable Neural Approximation of Stochastic Reaction Dynamics with Guaranteed Reliability",
+          "primary_category": "q-bio.MN",
+          "repo_name": "formal-papers-2025",
+          "repo_subdir": "arxiv/2512.06294/",
+          "repo_path": "formal-papers-2025/arxiv/2512.06294",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 494,
+          "loc": 15808,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Optimization.FirstOrder.SilverStepsize",
+            "PaperLib.Probability.MarkovProcess.JumpLyapunov"
+          ]
+        },
+        {
+          "slug": "arxiv-2605.01056",
+          "arxiv_id": "2605.01056",
+          "title": "Numerical Reliability of Logistic Gene Regulatory Network Models: Preventing Expression Shutdown and Robust Integration of Boolean-Derived ODE Systems",
+          "primary_category": "q-bio.MN",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2605.01056/",
+          "repo_path": "formal-papers-2026/arxiv/2605.01056",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 492,
+          "loc": 10430,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 3,
+          "paperlib_modules": [
+            "PaperLib.Analysis.ODE.LyapunovComparison",
+            "PaperLib.Analysis.ODE.CompactExit",
+            "PaperLib.Analysis.ODE.ControlBarrier",
+            "PaperLib.NumericalAnalysis.TimeIntegration.RungeKutta"
+          ]
+        }
+      ]
+    },
+    "lab-ears": {
+      "layer": "L2",
+      "preferred_categories": [
+        "eess.SY",
+        "physics.data-an",
+        "stat.AP"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Analysis.Matrix.HermitianInverse",
+        "PaperLib.NumericalAnalysis.Approximation.Kernel"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2609.06875",
+          "arxiv_id": "2609.06875",
+          "title": "A Data-Driven Koopman-Behavioral Distance for Nonlinear Dynamical Systems",
+          "primary_category": "eess.SY",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2609.06875/",
+          "repo_path": "formal-papers-2026/arxiv/2609.06875",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 483,
+          "loc": 7647,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Topology.Grassmannian.ChordalMetric",
+            "PaperLib.Dynamics.KoopmanOperator.Basic",
+            "PaperLib.Topology.Grassmannian.PrincipalOrbit"
+          ]
+        },
+        {
+          "slug": "arxiv-2603.03082",
+          "arxiv_id": "2603.03082",
+          "title": "Safe and Robust Domains of Attraction for Discrete-Time Systems: A Set-Based Characterization and Certifiable Neural Network Estimation",
+          "primary_category": "eess.SY",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2603.03082/",
+          "repo_path": "formal-papers-2026/arxiv/2603.03082",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 795,
+          "loc": 13405,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 3,
+          "paperlib_modules": [
+            "PaperLib.Analysis.Matrix.HermitianInverse",
+            "PaperLib.NumericalAnalysis.NeuralNetwork.Operations",
+            "PaperLib.Topology.MetricSpace.HausdorffLp",
+            "PaperLib.Statistics.InferentialModel.Basic"
+          ]
+        }
+      ]
+    },
+    "ouroboros-ocsr": {
+      "layer": "L2",
+      "preferred_categories": [
+        "cs.AI",
+        "physics.chem-ph",
+        "cs.DM"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Combinatorics.Digraph.Acyclic",
+        "PaperLib.Analysis.ODE.MassAction"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2609.14378",
+          "arxiv_id": "2609.14378",
+          "title": "From Transition-State Geometry to Gap Times: What Lagrangian Betweenness Measures in Chemical Reaction Dynamics",
+          "primary_category": "physics.chem-ph",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2609.14378/",
+          "repo_path": "formal-papers-2026/arxiv/2609.14378",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 435,
+          "loc": 6718,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Analysis.Matrix.SingularSubspacePerturbation",
+            "PaperLib.Analysis.Matrix.WeightedNorm",
+            "PaperLib.Analysis.ODE.Floquet",
+            "PaperLib.Analysis.ODE.HurwitzISS"
+          ]
+        },
+        {
+          "slug": "arxiv-2105.14463",
+          "arxiv_id": "2105.14463",
+          "title": "Approximate Implication with d-Separation",
+          "primary_category": "cs.AI",
+          "repo_name": "formal-papers-2021",
+          "repo_subdir": "arxiv/2105.14463/",
+          "repo_path": "formal-papers-2021/arxiv/2105.14463",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 141,
+          "loc": 4958,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 4,
+          "paperlib_modules": [
+            "PaperLib.InformationTheory.Entropy.Shannon",
+            "PaperLib.InformationTheory.Entropy.Polymatroid",
+            "PaperLib.Probability.GraphicalModel.BayesianNetwork",
+            "PaperLib.Probability.GraphicalModel.Graphoid"
+          ]
+        }
+      ]
+    },
+    "stepbot": {
+      "layer": "L1",
+      "preferred_categories": [
+        "cs.RO",
+        "cs.PL",
+        "eess.SY"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Optimization.Control.StateRollout",
+        "PaperLib.Optimization.Control.Controllability.Basic"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2609.21580",
+          "arxiv_id": "2609.21580",
+          "title": "Tilt as a Certified Resource: Preserving Motor Wrench-Rate Authority on Articulated Multirotors",
+          "primary_category": "cs.RO",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2609.21580/",
+          "repo_path": "formal-papers-2026/arxiv/2609.21580",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 340,
+          "loc": 6185,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.LinearAlgebra.Matrix.Woodbury",
+            "PaperLib.Analysis.ODE.LyapunovComparison",
+            "PaperLib.Optimization.NonlinearProgramming.KarushKuhnTucker",
+            "PaperLib.Analysis.ODE.CompactExit"
+          ]
+        },
+        {
+          "slug": "arxiv-2410.08653",
+          "arxiv_id": "2410.08653",
+          "title": "From gymnastics to virtual nonholonomic constraints: energy injection, dissipation, and regulation for the acrobot",
+          "primary_category": "cs.RO",
+          "repo_name": "formal-papers-2024",
+          "repo_subdir": "arxiv/2410.08653/",
+          "repo_path": "formal-papers-2024/arxiv/2410.08653",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 684,
+          "loc": 14979,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 5,
+          "paperlib_modules": [
+            "PaperLib.Analysis.ODE.AutonomousFlow",
+            "PaperLib.Geometry.Manifold.EmbeddedSubmanifold.Basic",
+            "PaperLib.Geometry.Euclidean.AnnularSector",
+            "PaperLib.NumericalAnalysis.LinearAlgebra.RankReduction.UnitarySVD"
+          ]
+        }
+      ]
+    },
+    "lab-hands": {
+      "layer": "L1",
+      "preferred_categories": [
+        "cs.RO",
+        "eess.SY"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Optimization.Control.StateRollout",
+        "PaperLib.Geometry.DifferentialGeometry.ParametricSurface.Basic"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2609.21580",
+          "arxiv_id": "2609.21580",
+          "title": "Tilt as a Certified Resource: Preserving Motor Wrench-Rate Authority on Articulated Multirotors",
+          "primary_category": "cs.RO",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2609.21580/",
+          "repo_path": "formal-papers-2026/arxiv/2609.21580",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 340,
+          "loc": 6185,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.LinearAlgebra.Matrix.Woodbury",
+            "PaperLib.Analysis.ODE.LyapunovComparison",
+            "PaperLib.Optimization.NonlinearProgramming.KarushKuhnTucker",
+            "PaperLib.Analysis.ODE.CompactExit"
+          ]
+        },
+        {
+          "slug": "arxiv-2410.08653",
+          "arxiv_id": "2410.08653",
+          "title": "From gymnastics to virtual nonholonomic constraints: energy injection, dissipation, and regulation for the acrobot",
+          "primary_category": "cs.RO",
+          "repo_name": "formal-papers-2024",
+          "repo_subdir": "arxiv/2410.08653/",
+          "repo_path": "formal-papers-2024/arxiv/2410.08653",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 684,
+          "loc": 14979,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 5,
+          "paperlib_modules": [
+            "PaperLib.Analysis.ODE.AutonomousFlow",
+            "PaperLib.Geometry.Manifold.EmbeddedSubmanifold.Basic",
+            "PaperLib.Geometry.Euclidean.AnnularSector",
+            "PaperLib.NumericalAnalysis.LinearAlgebra.RankReduction.UnitarySVD"
+          ]
+        }
+      ]
+    },
+    "lab-feet": {
+      "layer": "L0",
+      "preferred_categories": [
+        "eess.SY",
+        "cs.RO",
+        "cs.SY"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Optimization.Control.DiscreteLyapunov.Stein",
+        "PaperLib.Analysis.ODE.LyapunovComparison"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2609.06875",
+          "arxiv_id": "2609.06875",
+          "title": "A Data-Driven Koopman-Behavioral Distance for Nonlinear Dynamical Systems",
+          "primary_category": "eess.SY",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2609.06875/",
+          "repo_path": "formal-papers-2026/arxiv/2609.06875",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 483,
+          "loc": 7647,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Topology.Grassmannian.ChordalMetric",
+            "PaperLib.Dynamics.KoopmanOperator.Basic",
+            "PaperLib.Topology.Grassmannian.PrincipalOrbit"
+          ]
+        },
+        {
+          "slug": "arxiv-2603.03082",
+          "arxiv_id": "2603.03082",
+          "title": "Safe and Robust Domains of Attraction for Discrete-Time Systems: A Set-Based Characterization and Certifiable Neural Network Estimation",
+          "primary_category": "eess.SY",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2603.03082/",
+          "repo_path": "formal-papers-2026/arxiv/2603.03082",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 795,
+          "loc": 13405,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 3,
+          "paperlib_modules": [
+            "PaperLib.Analysis.Matrix.HermitianInverse",
+            "PaperLib.NumericalAnalysis.NeuralNetwork.Operations",
+            "PaperLib.Topology.MetricSpace.HausdorffLp",
+            "PaperLib.Statistics.InferentialModel.Basic"
+          ]
+        }
+      ]
+    },
+    "equivariant-gpu-lab": {
+      "layer": "L0",
+      "preferred_categories": [
+        "cond-mat.mtrl-sci",
+        "physics.comp-ph",
+        "physics.chem-ph"
+      ],
+      "recommended_paperlib_modules": [
+        "PaperLib.Analysis.Matrix.ContinuumStrain",
+        "PaperLib.LinearAlgebra.TensorProduct.TuckerOperator"
+      ],
+      "flagship_papers": [
+        {
+          "slug": "arxiv-2608.04781",
+          "arxiv_id": "2608.04781",
+          "title": "A phase field model of coupled crack and dislocations: emission, blunting, and the necessity of dissipative toughening",
+          "primary_category": "cond-mat.mtrl-sci",
+          "repo_name": "formal-papers-2026",
+          "repo_subdir": "arxiv/2608.04781/",
+          "repo_path": "formal-papers-2026/arxiv/2608.04781",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 215,
+          "loc": 4111,
+          "axiom_tier": "standard",
+          "megatheorem_count": 0,
+          "has_errata": false,
+          "is_disproof": false,
+          "errata_count": 0,
+          "paperlib_modules": [
+            "PaperLib.Statistics.HighDimensional.SoftThresholding",
+            "PaperLib.Analysis.Matrix.ContinuumStrain"
+          ]
+        },
+        {
+          "slug": "arxiv-2509.22241",
+          "arxiv_id": "2509.22241",
+          "title": "Antiferromagnetic domain walls under spin-orbit torque",
+          "primary_category": "cond-mat.mtrl-sci",
+          "repo_name": "formal-papers-2025",
+          "repo_subdir": "arxiv/2509.22241/",
+          "repo_path": "formal-papers-2025/arxiv/2509.22241",
+          "wrapper_spdx_license": "Apache-2.0",
+          "source_spdx_license": "CC-BY-4.0",
+          "source_license_raw": "CC BY 4.0",
+          "theorem_count": 552,
+          "loc": 7519,
+          "axiom_tier": "notes",
+          "megatheorem_count": 0,
+          "has_errata": true,
+          "is_disproof": true,
+          "errata_count": 1,
+          "paperlib_modules": [
+            "PaperLib.Analysis.ODE.Wronskian",
+            "PaperLib.Analysis.SpecialFunctions.Gudermannian"
+          ]
+        }
+      ]
+    }
+  },
+  "sample_megatheorems": [
+    {
+      "axiom_key": "TauCeti.PDE.existsUnique_weakMixedLame_higherRegularity.megatheoremAx",
+      "id_slug": "TauCeti.PDE.existsUnique_weakMixedLame_higherRegularity",
+      "module": "PaperLib.Analysis.EllipticBoundarySystems.KornElasticity",
+      "area": "Analysis",
+      "theorem": "TauCeti.PDE.existsUnique_weakMixedLame_higherRegularity",
+      "dep_module_count": 1,
+      "dep_paper_count": 6
+    },
+    {
+      "axiom_key": "_private.PaperLib.Analysis.EllipticBoundarySystems.KornElasticity.0.pillars.megatheoremAx",
+      "id_slug": "pillars",
+      "module": "PaperLib.Analysis.EllipticBoundarySystems.KornElasticity",
+      "area": "Analysis",
+      "theorem": "pillars",
+      "dep_module_count": 1,
+      "dep_paper_count": 6
+    },
+    {
+      "axiom_key": "PaperLib.MeasureTheory.exists_folner_progressive_open_box_system.megatheoremAx",
+      "id_slug": "PaperLib.MeasureTheory.exists_folner_progressive_open_box_system",
+      "module": "PaperLib.Dynamics.Ergodic.ProgressiveCubeMeasure",
+      "area": "Dynamics",
+      "theorem": "PaperLib.MeasureTheory.exists_folner_progressive_open_box_system",
+      "dep_module_count": 2,
+      "dep_paper_count": 1
+    },
+    {
+      "axiom_key": "PaperLib.MeasureTheory.kmrr_exists_folner_progressive_system.megatheoremAx",
+      "id_slug": "PaperLib.MeasureTheory.kmrr_exists_folner_progressive_system",
+      "module": "PaperLib.Dynamics.Ergodic.ProgressiveCubeMeasure",
+      "area": "Dynamics",
+      "theorem": "PaperLib.MeasureTheory.kmrr_exists_folner_progressive_system",
+      "dep_module_count": 2,
+      "dep_paper_count": 1
+    },
+    {
+      "axiom_key": "PaperLib.SimpleGraph.hasSubWeibullTail_finiteBondClusterCard.megatheoremAx",
+      "id_slug": "PaperLib.SimpleGraph.hasSubWeibullTail_finiteBondClusterCard",
+      "module": "PaperLib.Probability.Percolation.FiniteClusterTail",
+      "area": "Probability",
+      "theorem": "PaperLib.SimpleGraph.hasSubWeibullTail_finiteBondClusterCard",
+      "dep_module_count": 2,
+      "dep_paper_count": 1
+    },
+    {
+      "axiom_key": "PaperLib.SimpleGraph.hasSubWeibullTail_finiteBondClusterCard_setCoord_false.megatheoremAx",
+      "id_slug": "PaperLib.SimpleGraph.hasSubWeibullTail_finiteBondClusterCard_setCoord_false",
+      "module": "PaperLib.Probability.Percolation.FiniteClusterTail",
+      "area": "Probability",
+      "theorem": "PaperLib.SimpleGraph.hasSubWeibullTail_finiteBondClusterCard_setCoord_false",
+      "dep_module_count": 2,
+      "dep_paper_count": 1
+    },
+    {
+      "axiom_key": "_private.PaperLib.NumericalAnalysis.Approximation.AnisotropicSplineProjection.0.BSpline.exists_anisotropic_bspline_projection_curvilinearCube.megatheoremAx",
+      "id_slug": "BSpline.exists_anisotropic_bspline_projection_curvilinearCube",
+      "module": "PaperLib.NumericalAnalysis.Approximation.AnisotropicSplineProjection",
+      "area": "NumericalAnalysis",
+      "theorem": "BSpline.exists_anisotropic_bspline_projection_curvilinearCube",
+      "dep_module_count": 1,
+      "dep_paper_count": 0
+    },
+    {
+      "axiom_key": "_private.PaperLib.Optimization.Control.DiscreteTimeFlatness.AlgorithmTest.0.Dynamics.DiscreteTime.exists_state_forwardFlatRepresentation_of_algorithmSequence.megatheoremAx",
+      "id_slug": "Dynamics.DiscreteTime.exists_state_forwardFlatRepresentation_of_algorithmSequence",
+      "module": "PaperLib.Optimization.Control.DiscreteTimeFlatness.AlgorithmTest",
+      "area": "Optimization",
+      "theorem": "Dynamics.DiscreteTime.exists_state_forwardFlatRepresentation_of_algorithmSequence",
+      "dep_module_count": 1,
+      "dep_paper_count": 0
+    },
+    {
+      "axiom_key": "FiniteElement.exists_tensorBDMZero_succ_commuting_approx.megatheoremAx",
+      "id_slug": "FiniteElement.exists_tensorBDMZero_succ_commuting_approx",
+      "module": "PaperLib.NumericalAnalysis.FiniteElement.TensorInterpolant",
+      "area": "NumericalAnalysis",
+      "theorem": "FiniteElement.exists_tensorBDMZero_succ_commuting_approx",
+      "dep_module_count": 1,
+      "dep_paper_count": 0
+    },
+    {
+      "axiom_key": "PaperLib.Optimization.LinearProgramming.matrixMultTime_boxLP_computableInTime.megatheoremAx",
+      "id_slug": "PaperLib.Optimization.LinearProgramming.matrixMultTime_boxLP_computableInTime",
+      "module": "PaperLib.Optimization.LinearProgramming.MatrixMultPillar",
+      "area": "Optimization",
+      "theorem": "PaperLib.Optimization.LinearProgramming.matrixMultTime_boxLP_computableInTime",
+      "dep_module_count": 1,
+      "dep_paper_count": 0
+    },
+    {
+      "axiom_key": "_private.PaperLib.Logic.ProofTheory.MilnerCompleteness.0.PaperLib.ProofTheory.EquationalSystem.milnerSystem_isCompleteFor_procSemEq.megatheoremAx",
+      "id_slug": "PaperLib.ProofTheory.EquationalSystem.milnerSystem_isCompleteFor_procSemEq",
+      "module": "PaperLib.Logic.ProofTheory.MilnerCompleteness",
+      "area": "Logic",
+      "theorem": "PaperLib.ProofTheory.EquationalSystem.milnerSystem_isCompleteFor_procSemEq",
+      "dep_module_count": 1,
+      "dep_paper_count": 0
+    },
+    {
+      "axiom_key": "_private.PaperLib.InformationTheory.Quantum.RandomPurification.0.PaperLib.Quantum.randomPurificationChannel.megatheoremAx",
+      "id_slug": "PaperLib.Quantum.randomPurificationChannel",
+      "module": "PaperLib.InformationTheory.Quantum.RandomPurification",
+      "area": "InformationTheory",
+      "theorem": "PaperLib.Quantum.randomPurificationChannel",
+      "dep_module_count": 1,
+      "dep_paper_count": 0
+    }
+  ]
+}
