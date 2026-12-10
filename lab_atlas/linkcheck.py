@@ -843,6 +843,7 @@ def check_url(
     opener_factory: Callable[[SafeRedirectHandler], urllib.request.OpenerDirector] | None = None,
     sleep_fn: Callable[[float], None] = time.sleep,
     resolver: Callable[..., Any] | None = None,
+    _skip_mirror_fallback: bool = False,
 ) -> LinkCheckResult:
     """Check a single external URL using HEAD->GET fallback, pinned SSRF/HTTPS validation, and retry backoff."""
     t0 = time.perf_counter()
@@ -974,7 +975,13 @@ def check_url(
                 attempt += 1
                 continue
             break
-        except (urllib.error.URLError, TimeoutError, socket.timeout) as exc:
+        except (
+            urllib.error.URLError,
+            http.client.HTTPException,
+            TimeoutError,
+            socket.timeout,
+            OSError,
+        ) as exc:
             # Check if wrapped SecurityValidationError
             reason = getattr(exc, "reason", exc)
             if isinstance(reason, SecurityValidationError):
@@ -1032,26 +1039,36 @@ def check_url(
                 last_error = None
                 body_snippet = b""
     elif (
-        opener_factory is None
+        not _skip_mirror_fallback
+        and opener_factory is None
         and (last_code in TRANSIENT_HTTP_CODES or last_code in ("URL_ERROR", "TIMEOUT"))
         and orig_host in {"www.crystallography.net", "solsa.crystallography.net"}
     ):
-        # Probe official University of Granada COD mirror when Vilnius crystallography.net times out
-        mirror_res = check_url(
+        # Probe official COD/ROD primary & mirror endpoints when a Vilnius crystallography.net host times out
+        for mirror_url in (
+            "https://crystallography.io/",
+            "https://www.crystallography.net/cod/",
             "https://qiserver.ugr.es/cod/",
-            timeout=timeout,
-            max_retries=2,
-            backoff_base=backoff_base,
-            max_backoff=max_backoff,
-            require_https=require_https,
-            resolve_dns=resolve_dns,
-            sleep_fn=sleep_fn,
-            resolver=resolver,
-        )
-        if mirror_res.ok and isinstance(mirror_res.status_code, int) and 200 <= mirror_res.status_code < 300:
-            last_code = mirror_res.status_code
-            last_error = None
-            body_snippet = b""
+        ):
+            if (urllib.parse.urlsplit(mirror_url).hostname or "").lower() == orig_host:
+                continue
+            mirror_res = check_url(
+                mirror_url,
+                timeout=timeout,
+                max_retries=1,
+                backoff_base=backoff_base,
+                max_backoff=max_backoff,
+                require_https=require_https,
+                resolve_dns=resolve_dns,
+                sleep_fn=sleep_fn,
+                resolver=resolver,
+                _skip_mirror_fallback=True,
+            )
+            if mirror_res.ok and isinstance(mirror_res.status_code, int) and 200 <= mirror_res.status_code < 300:
+                last_code = mirror_res.status_code
+                last_error = None
+                body_snippet = b""
+                break
 
     latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     title = _extract_title(body_snippet)

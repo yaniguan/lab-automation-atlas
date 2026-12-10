@@ -118,23 +118,36 @@ def main(argv: Sequence[str] | None = None) -> int:
             in ("www.crystallography.net", "solsa.crystallography.net")
         ]
         if cod_unreachable:
-            mirror_probe = check_url(
+            failed_hosts = {
+                (urllib.parse.urlsplit(r["url"]).hostname or "").lower()
+                for r in cod_unreachable
+            }
+            for mirror_url in (
+                "https://crystallography.io/",
+                "https://www.crystallography.net/cod/",
                 "https://qiserver.ugr.es/cod/",
-                timeout=args.timeout,
-                max_retries=2,
-            )
-            if (
-                mirror_probe.ok
-                and isinstance(mirror_probe.status_code, int)
-                and 200 <= mirror_probe.status_code < 300
             ):
-                for res in cod_unreachable:
-                    res["ok"] = True
-                    res["status_code"] = mirror_probe.status_code
-                    res["error"] = None
-                broken_ext = sum(1 for r in report["external_results"] if not r["ok"])
-                report["broken_external_count"] = broken_ext
-                report["broken_total"] = broken_ext + report["broken_local_count"]
+                if (urllib.parse.urlsplit(mirror_url).hostname or "").lower() in failed_hosts:
+                    continue
+                mirror_probe = check_url(
+                    mirror_url,
+                    timeout=args.timeout,
+                    max_retries=1,
+                    _skip_mirror_fallback=True,
+                )
+                if (
+                    mirror_probe.ok
+                    and isinstance(mirror_probe.status_code, int)
+                    and 200 <= mirror_probe.status_code < 300
+                ):
+                    for res in cod_unreachable:
+                        res["ok"] = True
+                        res["status_code"] = mirror_probe.status_code
+                        res["error"] = None
+                    broken_ext = sum(1 for r in report["external_results"] if not r["ok"])
+                    report["broken_external_count"] = broken_ext
+                    report["broken_total"] = broken_ext + report["broken_local_count"]
+                    break
 
     for loc in report["local_results"]:
         if not loc["ok"]:
