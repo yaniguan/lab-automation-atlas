@@ -1,0 +1,359 @@
+{
+  "summary": {
+    "dataset_entries": 29,
+    "structurally_valid": 29,
+    "mlcroissant_available": true,
+    "mlcroissant_version": "1.1.1",
+    "mlcroissant_valid": 29,
+    "mlcroissant_error_types": {},
+    "mlcroissant_warning_types": {
+      "Property \"https://schema.org/datePublished\" is recommended, but does not exist.": 29,
+      "Property \"https://schema.org/version\" is recommended, but does not exist.": 29,
+      "Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.": 3
+    },
+    "upstream_checked": 9,
+    "license_diff_counts": {
+      "agree": 8,
+      "disagree": 0,
+      "missing": 1
+    }
+  },
+  "entries": [
+    {
+      "id": "protocols-io",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(protocols.io)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+        "  -  [Metadata(protocols.io)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(protocols.io)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "bio-protocol",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Bio-protocol)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+        "  -  [Metadata(Bio-protocol)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Bio-protocol)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "wlp",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Wet Lab Protocols (WLP))] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+        "  -  [Metadata(Wet Lab Protocols (WLP))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Wet Lab Protocols (WLP))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "bioplanner",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(BioPlanner (BioProt))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(BioPlanner (BioProt))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "bioprobench",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(BioProBench)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(BioProBench)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_status": "ok",
+      "upstream_license": [
+        "cc-by-nc-4.0"
+      ],
+      "license_diff": "agree"
+    },
+    {
+      "id": "lab-bench",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(LAB-Bench)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(LAB-Bench)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_status": "ok",
+      "upstream_license": [
+        "cc-by-sa-4.0"
+      ],
+      "license_diff": "agree"
+    },
+    {
+      "id": "finebio",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(FineBio)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(FineBio)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "chembench",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(ChemBench)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(ChemBench)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_status": "ok",
+      "upstream_license": [
+        "mit"
+      ],
+      "license_diff": "agree"
+    },
+    {
+      "id": "bixbench",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(BixBench)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(BixBench)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_status": "ok",
+      "upstream_license": [
+        "apache-2.0"
+      ],
+      "license_diff": "agree"
+    },
+    {
+      "id": "massspecgym",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(MassSpecGym)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(MassSpecGym)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_status": "ok",
+      "upstream_license": [
+        "mit"
+      ],
+      "license_diff": "agree"
+    },
+    {
+      "id": "multimodal-spectroscopic-dataset",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Multimodal Spectroscopic Dataset (MSD))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Multimodal Spectroscopic Dataset (MSD))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "aqsoldb",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(AqSolDB)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(AqSolDB)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "calisol-23",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(CALiSol-23)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(CALiSol-23)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "crystallography-open-database",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Crystallography & Raman Open Databases (COD / ROD))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Crystallography & Raman Open Databases (COD / ROD))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "omat24",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Open Materials 2024 (OMat24))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Open Materials 2024 (OMat24))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_status": "ok",
+      "upstream_license": [
+        "cc-by-4.0"
+      ],
+      "license_diff": "agree"
+    },
+    {
+      "id": "dcase-task2-asd",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(DCASE Task 2 Machine Audio (2024-2026))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(DCASE Task 2 Machine Audio (2024-2026))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "droid",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(DROID)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(DROID)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "bigsoldb-2",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(BigSolDB 2.0)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(BigSolDB 2.0)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "bh-hte-ood",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Buchwald-Hartwig HTE OOD Dataset (Schwaller Group))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Buchwald-Hartwig HTE OOD Dataset (Schwaller Group))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "paroutes",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(PaRoutes 2.0)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(PaRoutes 2.0)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "orderly",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(ORDerly)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(ORDerly)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "coconut-2",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(COCONUT 2.0)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(COCONUT 2.0)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "opxrd",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(opXRD)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(opXRD)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "alab-gpss",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Ceder Group A-Lab / GPSS)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Ceder Group A-Lab / GPSS)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "ehrsql-2024",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(EHRSQL-2024)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(EHRSQL-2024)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "spider2",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Spider 2.0)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Spider 2.0)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_status": "ok",
+      "upstream_license": [
+        "mit"
+      ],
+      "license_diff": "agree"
+    },
+    {
+      "id": "putnambench",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(PutnamBench)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(PutnamBench)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_status": "ok",
+      "upstream_license": [],
+      "license_diff": "missing"
+    },
+    {
+      "id": "uci-gas-sensor-drift",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(UCI #224 Gas Sensor Array 36-Month Drift)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(UCI #224 Gas Sensor Array 36-Month Drift)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ]
+    },
+    {
+      "id": "layered-depth",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Princeton LayeredDepth)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Princeton LayeredDepth)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_status": "ok",
+      "upstream_license": [
+        "cc0-1.0"
+      ],
+      "license_diff": "agree"
+    }
+  ]
+}

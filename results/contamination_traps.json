@@ -1,0 +1,136 @@
+{
+  "issue": 40,
+  "data": "synthetic",
+  "seed": 0,
+  "benchmark_items": 300,
+  "traps_per_tier": 100,
+  "clean_rows": 50000,
+  "index": {
+    "ngram_n": 13,
+    "minhash_shingle_n": 1,
+    "num_perm": 128,
+    "bands": 32,
+    "minhash_threshold": 0.5,
+    "build_seconds": 0.307
+  },
+  "results": {
+    "url_only": {
+      "recall_verbatim": 0.0,
+      "recall_light_edit": 0.0,
+      "false_positives": 0,
+      "false_positive_rate": 0.0,
+      "clean_rows_per_s": 189523.1
+    },
+    "exact": {
+      "recall_verbatim": 1.0,
+      "recall_light_edit": 0.0,
+      "false_positives": 0,
+      "false_positive_rate": 0.0,
+      "clean_rows_per_s": 137099.0
+    },
+    "exact+ngram13": {
+      "recall_verbatim": 1.0,
+      "recall_light_edit": 0.44,
+      "false_positives": 0,
+      "false_positive_rate": 0.0,
+      "clean_rows_per_s": 24212.2
+    },
+    "exact+ngram13+minhash": {
+      "recall_verbatim": 1.0,
+      "recall_light_edit": 1.0,
+      "false_positives": 0,
+      "false_positive_rate": 0.0,
+      "clean_rows_per_s": 1097.5
+    }
+  },
+  "minhash_sweep": [
+    {
+      "minhash_shingle_n": 1,
+      "threshold": 0.3,
+      "recall_light_edit": 1.0,
+      "false_positive_rate": 0.336,
+      "clean_rows": 5000
+    },
+    {
+      "minhash_shingle_n": 1,
+      "threshold": 0.4,
+      "recall_light_edit": 1.0,
+      "false_positive_rate": 0.0102,
+      "clean_rows": 5000
+    },
+    {
+      "minhash_shingle_n": 1,
+      "threshold": 0.5,
+      "recall_light_edit": 1.0,
+      "false_positive_rate": 0.0,
+      "clean_rows": 5000
+    },
+    {
+      "minhash_shingle_n": 2,
+      "threshold": 0.3,
+      "recall_light_edit": 0.78,
+      "false_positive_rate": 0.0,
+      "clean_rows": 5000
+    },
+    {
+      "minhash_shingle_n": 2,
+      "threshold": 0.4,
+      "recall_light_edit": 0.74,
+      "false_positive_rate": 0.0,
+      "clean_rows": 5000
+    },
+    {
+      "minhash_shingle_n": 2,
+      "threshold": 0.5,
+      "recall_light_edit": 0.37,
+      "false_positive_rate": 0.0,
+      "clean_rows": 5000
+    },
+    {
+      "minhash_shingle_n": 3,
+      "threshold": 0.3,
+      "recall_light_edit": 0.41,
+      "false_positive_rate": 0.0,
+      "clean_rows": 5000
+    },
+    {
+      "minhash_shingle_n": 3,
+      "threshold": 0.4,
+      "recall_light_edit": 0.23,
+      "false_positive_rate": 0.0,
+      "clean_rows": 5000
+    },
+    {
+      "minhash_shingle_n": 3,
+      "threshold": 0.5,
+      "recall_light_edit": 0.01,
+      "false_positive_rate": 0.0,
+      "clean_rows": 5000
+    },
+    {
+      "minhash_shingle_n": 5,
+      "threshold": 0.3,
+      "recall_light_edit": 0.0,
+      "false_positive_rate": 0.0,
+      "clean_rows": 5000
+    },
+    {
+      "minhash_shingle_n": 5,
+      "threshold": 0.4,
+      "recall_light_edit": 0.0,
+      "false_positive_rate": 0.0,
+      "clean_rows": 5000
+    },
+    {
+      "minhash_shingle_n": 5,
+      "threshold": 0.5,
+      "recall_light_edit": 0.0,
+      "false_positive_rate": 0.0,
+      "clean_rows": 5000
+    }
+  ],
+  "not_run": [
+    "paraphrase tier (needs a generator model)",
+    "semantic embedding + judge tier"
+  ]
+}

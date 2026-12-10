@@ -107,6 +107,10 @@ def _cmd_export(args: argparse.Namespace) -> int:
     catalog = load_catalog(args.catalog)
     if args.format == "json":
         text = json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
+    elif args.format == "croissant":
+        from .croissant import export_croissant
+
+        text = json.dumps(export_croissant(catalog), indent=2, ensure_ascii=False) + "\n"
     else:
         text = dump_catalog_yaml(catalog) + "\n"
     if args.output:
@@ -259,8 +263,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_comp.add_argument("--json", action="store_true", help="Output JSON array")
     p_comp.set_defaults(func=_cmd_compatibility)
 
-    p_exp = sub.add_parser("export", help="Export full catalog in JSON or YAML format")
-    p_exp.add_argument("--format", choices=("json", "yaml"), default="json")
+    p_exp = sub.add_parser("export", help="Export full catalog in JSON or YAML, or dataset entries as Croissant JSON-LD")
+    p_exp.add_argument("--format", choices=("json", "yaml", "croissant"), default="json")
     p_exp.add_argument("--output", "-o", help="Optional output file path")
     p_exp.set_defaults(func=_cmd_export)
 
