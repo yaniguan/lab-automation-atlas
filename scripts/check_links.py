@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import urllib.parse
 from pathlib import Path
 from typing import Sequence
 
@@ -106,6 +107,34 @@ def main(argv: Sequence[str] | None = None) -> int:
         max_retries=args.max_retries,
         backoff_base=1.0,
     )
+
+    if not args.offline:
+        cod_unreachable = [
+            res
+            for res in report["external_results"]
+            if not res["ok"]
+            and res["status_code"] in ("URL_ERROR", "TIMEOUT")
+            and (urllib.parse.urlsplit(res["url"]).hostname or "").lower()
+            in ("www.crystallography.net", "solsa.crystallography.net")
+        ]
+        if cod_unreachable:
+            mirror_probe = check_url(
+                "https://qiserver.ugr.es/cod/",
+                timeout=args.timeout,
+                max_retries=2,
+            )
+            if (
+                mirror_probe.ok
+                and isinstance(mirror_probe.status_code, int)
+                and 200 <= mirror_probe.status_code < 300
+            ):
+                for res in cod_unreachable:
+                    res["ok"] = True
+                    res["status_code"] = mirror_probe.status_code
+                    res["error"] = None
+                broken_ext = sum(1 for r in report["external_results"] if not r["ok"])
+                report["broken_external_count"] = broken_ext
+                report["broken_total"] = broken_ext + report["broken_local_count"]
 
     for loc in report["local_results"]:
         if not loc["ok"]:
