@@ -23,7 +23,7 @@ def records():
 def test_every_dataset_entry_exports_structurally_valid(records):
     catalog = load_catalog()
     n_datasets = sum(1 for e in catalog["entries"] if e["category"] == "dataset")
-    assert len(records) == n_datasets == 29
+    assert len(records) == n_datasets == 38
     for rec in records:
         assert structural_errors(rec) == [], rec["atlas:id"]
         assert rec["conformsTo"] == CROISSANT_CONFORMS_TO
@@ -90,7 +90,9 @@ def test_compare_license():
 def test_cli_export_croissant(capsys):
     assert cli_main(["export", "--format", "croissant"]) == 0
     out = json.loads(capsys.readouterr().out)
-    assert len(out) == 29
+    catalog = load_catalog()
+    n_datasets = sum(1 for e in catalog["entries"] if e["category"] == "dataset")
+    assert len(out) == n_datasets == 38
     assert all(r["@type"] == "sc:Dataset" for r in out)
 
 
