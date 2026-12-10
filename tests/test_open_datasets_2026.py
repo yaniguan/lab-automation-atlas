@@ -80,17 +80,17 @@ def test_open_datasets_2026_catalog_schema_and_sync() -> None:
 
     jsonschema.Draft202012Validator(schema).validate(catalog)
     assert validate_catalog(catalog) == []
-    assert len(catalog["entries"]) == 84
+    assert len(catalog["entries"]) == 94
     assert check_readme_sync(REPO_ROOT / "README.md", catalog) is True
     assert (REPO_ROOT / "atlas.json").read_text(encoding="utf-8") == (
         RESOURCE_DIR / "atlas.json"
     ).read_text(encoding="utf-8")
 
     datasets = {e["id"]: e for e in catalog["entries"] if e["category"] == "dataset"}
-    assert len(datasets) == 29
+    assert len(datasets) == 38
 
     software = {e["id"]: e for e in catalog["entries"] if e["category"] == "software"}
-    assert len(software) == 14
+    assert len(software) == 15
     for sw_id, (sw_spdx, sw_osi, sw_comm) in NEW_FRONTIER_SOFTWARE_SPECS.items():
         assert sw_id in software, f"Missing expected frontier solver/stack {sw_id}"
         assert software[sw_id]["spdx_license"] == sw_spdx
