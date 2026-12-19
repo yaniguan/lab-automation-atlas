@@ -1330,12 +1330,12 @@
       "maintenance_status": "active",
       "spdx_license": "LicenseRef-Proprietary",
       "osi_approved": false,
-      "license_evidence": "https://www.ginkgobioworks.com/",
+      "license_evidence": "https://www.ginkgo.bio/",
       "commercial_use_ok": true,
       "links": [
         {
-          "label": "ginkgobioworks.com",
-          "url": "https://www.ginkgobioworks.com/"
+          "label": "ginkgo.bio",
+          "url": "https://www.ginkgo.bio/"
         }
       ],
       "supported_hardware": [

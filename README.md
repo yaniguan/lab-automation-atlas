@@ -135,7 +135,7 @@ Remote symbolic cloud laboratories, biofoundries, and self-driving laboratory re
 |---|---|---|---|---|---|
 | Emerald Cloud Lab | Remote symbolic cloud laboratory executing wet-lab protocols across 200+ shared instruments. | `active` | [`LicenseRef-Proprietary`](https://www.emeraldcloudlab.com/) | yes | [emeraldcloudlab.com](https://www.emeraldcloudlab.com/) |
 | Strateos | Robotic cloud-lab pioneer behind Autoprotocol (remote cloud-lab operations restructured). | `commercial_restructured` | [`LicenseRef-Proprietary`](https://strateos.com/) | no | [strateos.com](https://strateos.com/) |
-| Ginkgo Bioworks | High-throughput automated cell-engineering foundry and modular Reconfigurable Automation Carts (RACs). | `active` | [`LicenseRef-Proprietary`](https://www.ginkgobioworks.com/) | yes | [ginkgobioworks.com](https://www.ginkgobioworks.com/) |
+| Ginkgo Bioworks | High-throughput automated cell-engineering foundry and modular Reconfigurable Automation Carts (RACs). | `active` | [`LicenseRef-Proprietary`](https://www.ginkgo.bio/) | yes | [ginkgo.bio](https://www.ginkgo.bio/) |
 | Acceleration Consortium (U of Toronto) | Academic-industrial self-driving laboratories research consortium and open SDL training hub. | `active` | [`LicenseRef-Custom-Check-Upstream`](https://acceleration.utoronto.ca/) | yes | [acceleration.utoronto.ca](https://acceleration.utoronto.ca/) |
 
 ## Open-source lab automation software
