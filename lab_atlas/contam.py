@@ -192,6 +192,50 @@ class ContentIndex:
         return None
 
 
+_METADATA_KEYS: frozenset[str] = frozenset(
+    {
+        "resource_url",
+        "spdx_license",
+        "license_class",
+        "commercial",
+        "for_training",
+        "doi",
+        "arxiv_id",
+        "huggingface_id",
+        "parent_licenses",
+        "target_platform",
+        "resolve_dns",
+    }
+)
+
+
+def _extract_strings(obj: Any, *, max_chars: int = 200_000) -> list[str]:
+    """Recursively collect non-empty string leaves from nested mappings/sequences."""
+    out: list[str] = []
+    total = 0
+
+    def _walk(node: Any) -> None:
+        nonlocal total
+        if total >= max_chars or node is None:
+            return
+        if isinstance(node, str):
+            s = node.strip()
+            if s:
+                rem = max_chars - total
+                chunk = s[:rem]
+                out.append(chunk)
+                total += len(chunk)
+        elif isinstance(node, Mapping):
+            for v in node.values():
+                _walk(v)
+        elif isinstance(node, (list, tuple)):
+            for item in node:
+                _walk(item)
+
+    _walk(obj)
+    return out
+
+
 @dataclass(frozen=True)
 class CombinedVerdict:
     """URL gate verdict plus content verdict for one training row."""
@@ -200,19 +244,72 @@ class CombinedVerdict:
     url_allowed: bool
     url_violation: str | None
     content_match: ContentMatch | None
+    content_scanned: bool = True
 
 
 def audit_row_with_content(
-    guard: Any, index: ContentIndex, row: Mapping[str, Any], *, text_key: str = "text"
+    guard: Any,
+    index: ContentIndex,
+    row: Mapping[str, Any],
+    *,
+    text_key: str | None = None,
+    text_keys: Sequence[str] | None = None,
 ) -> CombinedVerdict:
-    """A row is allowed only when both the URL gate and the content gate pass it."""
+    """A row is allowed only when both the URL gate and the content gate pass it.
+
+    By default, scans every non-metadata string value recursively (plus their concatenation)
+    so layouts like question/answer, prompt/completion, and messages=[...] are inspected.
+    When for_training is True and no text fields are present, fails closed with content_scanned=False.
+    """
     verdict = guard.audit_row(row)
-    match = index.scan(str(row.get(text_key) or "")) if row.get("for_training", True) else None
+    for_training = bool(row.get("for_training", True))
+    if not for_training:
+        return CombinedVerdict(
+            allowed=bool(verdict.allowed),
+            url_allowed=bool(verdict.allowed),
+            url_violation=verdict.policy_violation,
+            content_match=None,
+            content_scanned=False,
+        )
+
+    if text_keys is not None:
+        keys_to_scan = list(text_keys)
+        fragments: list[str] = []
+        for k in keys_to_scan:
+            if k in row:
+                fragments.extend(_extract_strings(row[k]))
+    elif text_key is not None:
+        fragments = _extract_strings(row.get(text_key))
+    else:
+        fragments = []
+        for k, v in row.items():
+            if k in _METADATA_KEYS:
+                continue
+            fragments.extend(_extract_strings(v))
+
+    if not fragments:
+        return CombinedVerdict(
+            allowed=False,
+            url_allowed=bool(verdict.allowed),
+            url_violation=verdict.policy_violation or "content_unscanned",
+            content_match=None,
+            content_scanned=False,
+        )
+
+    match: ContentMatch | None = None
+    for frag in fragments:
+        match = index.scan(frag)
+        if match is not None:
+            break
+    if match is None and len(fragments) > 1:
+        match = index.scan(" ".join(fragments))
+
     return CombinedVerdict(
         allowed=bool(verdict.allowed) and match is None,
         url_allowed=bool(verdict.allowed),
         url_violation=verdict.policy_violation,
         content_match=match,
+        content_scanned=True,
     )
 
 
