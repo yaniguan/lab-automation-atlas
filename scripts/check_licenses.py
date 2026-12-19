@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -53,6 +54,7 @@ _SPDX_EQUIV_ALIASES: dict[str, str] = {
     "cc-by": "cc-by-4.0",
     "mit-license": "mit",
     "apache-2.0-license": "apache-2.0",
+    "apache2.0": "apache-2.0",
     "bsd-3-clause-license": "bsd-3-clause",
 }
 
@@ -141,17 +143,39 @@ def spdx_matches_upstream(catalog_spdx: str, upstream_raw: str | list[str] | Non
     return False, "mismatch"
 
 
-def default_json_fetcher(url: str, headers: dict[str, str] | None = None, timeout: float = 15.0) -> Any:
-    """Fetch JSON over SSRF-validated HTTPS."""
+def default_json_fetcher(
+    url: str,
+    headers: dict[str, str] | None = None,
+    timeout: float = 15.0,
+    max_attempts: int = 3,
+) -> Any:
+    """Fetch JSON over SSRF-validated HTTPS with bounded retry on transient 429/5xx errors."""
     validate_url_target(url, require_https=True, resolve_dns=True)
     req_headers = {
         "User-Agent": DEFAULT_USER_AGENT,
         "Accept": "application/json",
         **(headers or {}),
     }
-    req = urllib.request.Request(url, headers=req_headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    last_exc: Exception | None = None
+    for attempt in range(1, max_attempts + 1):
+        req = urllib.request.Request(url, headers=req_headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code not in (429, 500, 502, 503, 504) or attempt >= max_attempts:
+                raise
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            delay = float(retry_after) if (retry_after and retry_after.isdigit()) else float(attempt * 2)
+            time.sleep(min(delay, 10.0))
+        except (urllib.error.URLError, TimeoutError) as exc:
+            last_exc = exc
+            if attempt >= max_attempts:
+                raise
+            time.sleep(float(attempt * 2))
+    assert last_exc is not None
+    raise last_exc
 
 
 def check_catalog_licenses(
