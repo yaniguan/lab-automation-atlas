@@ -121,3 +121,44 @@ def test_eval_only_entry_ids_cover_known_benchmarks():
     ids = eval_only_entry_ids(load_catalog())
     for eid in ("lab-bench", "bioprobench", "bixbench", "chembench"):
         assert eid in ids
+
+
+def test_content_gate_scans_non_text_layouts_and_fails_closed_when_unscanned(index):
+    """Issue #45: question, messages, prompt+completion are scanned; missing text fails closed."""
+    guard = FastAtlasPolicyGuard()
+    base = {"resource_url": "https://example.org/m.jsonl", "spdx_license": "CC-BY-4.0", "for_training": True, "commercial": True}
+
+    v_q = audit_row_with_content(guard, index, {**base, "question": ITEM})
+    assert v_q.allowed is False and v_q.content_match is not None and v_q.content_scanned is True
+
+    v_msg = audit_row_with_content(guard, index, {**base, "messages": [{"role": "user", "content": ITEM}]})
+    assert v_msg.allowed is False and v_msg.content_match is not None and v_msg.content_scanned is True
+
+    words = ITEM.split()
+    v_split = audit_row_with_content(
+        guard,
+        index,
+        {**base, "prompt": " ".join(words[:15]), "completion": " ".join(words[15:])},
+    )
+    assert v_split.allowed is False and v_split.content_match is not None and v_split.content_scanned is True
+
+    v_empty = audit_row_with_content(guard, index, dict(base))
+    assert v_empty.allowed is False and v_empty.content_scanned is False
+
+
+def test_excluded_unlicensed_opentrons_protocols_blocked_even_when_claiming_mit():
+    """Issue #44: excluded Opentrons/Protocols URLs must be blocked even when packet asserts MIT/Apache-2.0."""
+    import autolab_wire
+
+    guard = FastAtlasPolicyGuard()
+    urls = [
+        "https://github.com/Opentrons/Protocols",
+        "https://github.com/Opentrons/Protocols/tree/master/protoBuilds",
+        "https://raw.githubusercontent.com/Opentrons/Protocols/master/README.md",
+    ]
+    for url in urls:
+        for lic in ("MIT", "Apache-2.0"):
+            row = {"resource_url": url, "license_class": lic, "commercial": True, "for_training": True}
+            assert guard.audit_row(row).allowed is False, f"audit_row admitted {url} ({lic})"
+            pkt = autolab_wire.process_packet(dict(row))
+            assert pkt["halted"] is True, f"process_packet admitted {url} ({lic})"

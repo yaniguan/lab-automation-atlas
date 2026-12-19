@@ -233,6 +233,43 @@ class FastAtlasPolicyGuard:
             for ghr, ent_tuple in self.url_index.github_repo_to_entries.items()
         }
 
+        # 1b. Inject fail-closed postures for excluded unlicensed log sources (issue #44)
+        from .log_datasets import EXCLUDED_UNLICENSED_LOG_SOURCES
+
+        hosts = set(self.known_scheme_hosts)
+        for src in EXCLUDED_UNLICENSED_LOG_SOURCES.values():
+            ex_posture = CompiledEntryPosture(
+                entry_id=f"excluded:{src.slug}",
+                spdx_license=src.upstream_spdx,
+                own_rank=_RANK_CUSTOM_TERMS,
+                own_spdx_known=False,
+                governance_floor_rank=_RANK_CUSTOM_TERMS,
+                commercial_non_comm_taint=True,
+                is_eval_only=False,
+                contamination_warning=src.reason,
+            )
+            prefixes = {canonicalize_url_for_match(src.url), canonicalize_url_for_match(src.canonical_prefix)}
+            for pref in list(prefixes):
+                if pref.startswith("https://github.com/"):
+                    repo_slug = pref[len("https://github.com/"):].strip("/")
+                    if repo_slug:
+                        prefixes.add(f"https://raw.githubusercontent.com/{repo_slug}")
+                        self.github_repo_to_postures[repo_slug] = (
+                            *self.github_repo_to_postures.get(repo_slug, ()),
+                            ex_posture,
+                        )
+            for pref in prefixes:
+                if not pref:
+                    continue
+                sep = pref.find("://")
+                if sep != -1:
+                    he = pref.find("/", sep + 3)
+                    hosts.add(pref if he == -1 else pref[:he])
+                existing = self.prefix_to_postures.get(pref, ())
+                if all(p.entry_id != ex_posture.entry_id for p in existing):
+                    self.prefix_to_postures[pref] = (*existing, ex_posture)
+        self.known_scheme_hosts = frozenset(hosts)
+
         # 2. Pre-seed O(1) SPDX expression -> (rank, spdx_known) lookup table
         spdx_table: dict[str, tuple[int, bool]] = {}
         seed_expressions: set[str] = (
