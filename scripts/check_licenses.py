@@ -148,9 +148,16 @@ def default_json_fetcher(
     headers: dict[str, str] | None = None,
     timeout: float = 15.0,
     max_attempts: int = 3,
+    resolve_dns: bool = True,
 ) -> Any:
-    """Fetch JSON over SSRF-validated HTTPS with bounded retry on transient 429/5xx errors."""
-    validate_url_target(url, require_https=True, resolve_dns=True)
+    """Fetch JSON over SSRF-validated HTTPS with bounded retry on transient 429/5xx errors.
+
+    ``resolve_dns=False`` keeps the literal URL checks (HTTPS only, no credentials,
+    no localhost or private IP literals) but skips the resolved-address check. It
+    exists for egress proxies that map public hosts into private or benchmark
+    ranges (for example 198.18.0.0/15) and must be requested explicitly.
+    """
+    validate_url_target(url, require_https=True, resolve_dns=resolve_dns)
     req_headers = {
         "User-Agent": DEFAULT_USER_AGENT,
         "Accept": "application/json",

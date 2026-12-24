@@ -25,9 +25,13 @@ python scripts/sync_catalog.py --check
 
 # Export the 38 dataset entries as Croissant 1.0 JSON-LD (eval_only flag and
 # contamination warning in the atlas: namespace); validate with mlcroissant and
-# diff licenses against upstream Hugging Face Croissant records
+# diff licenses against upstream Hugging Face Croissant records plus the
+# Hugging Face / GitHub / Zenodo / Dataverse license APIs
 lab-atlas export --format croissant
 python scripts/export_croissant.py --json-out results/croissant_export.json --fetch-upstream
+
+# Fail if results/*.json or doc counts drift from atlas.json (runs in CI)
+python scripts/check_results_drift.py
 
 # Content-level eval_only contamination scan (canary, exact hash, 13-gram, MinHash)
 python scripts/bench_contamination.py --json-out results/contamination_traps.json

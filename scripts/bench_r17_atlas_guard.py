@@ -19,6 +19,7 @@ import json
 import platform
 import re
 import statistics
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -719,6 +720,7 @@ def run_r17_benchmark(n_rows: int = 50_000, trials: int = 5) -> dict[str, Any]:
         "environment": {
             "python_version": platform.python_version(),
             "platform": platform.platform(),
+            "git_commit": _git_commit(),
             "catalog_entries": len(entries),
             "compiled_url_prefixes": len(compiled_index.url_prefixes),
         },
@@ -788,6 +790,17 @@ def run_r17_benchmark(n_rows: int = 50_000, trials: int = 5) -> dict[str, Any]:
         },
     }
     return summary
+
+
+def _git_commit() -> str | None:
+    """HEAD commit the benchmark ran on, so drift against atlas.json is traceable."""
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True, timeout=10
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out.stdout.strip() or None
 
 
 def main() -> int:

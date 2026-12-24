@@ -23,8 +23,10 @@ scans candidate rows in three hashing tiers:
 A semantic tier (embedding retrieval plus a judge model) is intentionally not
 part of this module: it needs model weights and is left to offline tooling.
 
-The module is pure standard library. Benchmark data is never bundled; callers
-pass their own local copies.
+The module is pure standard library. When numpy is installed (the ``fast``
+extra), MinHash signatures are computed over the permutation axis with numpy;
+the result is bit-identical to the pure-Python path. Benchmark data is never
+bundled; callers pass their own local copies.
 """
 
 from __future__ import annotations
@@ -34,6 +36,11 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Mapping, Sequence
+
+try:  # optional: vectorized MinHash signatures
+    import numpy as _np
+except ImportError:  # pragma: no cover - exercised when numpy is absent
+    _np = None
 
 _MERSENNE_61 = (1 << 61) - 1
 _MAX_HASH = (1 << 32) - 1
@@ -62,10 +69,18 @@ def word_shingles(norm: str, n: int) -> set[int]:
     return {_h64(" ".join(words[i : i + n])) for i in range(len(words) - n + 1)}
 
 
-class MinHasher:
-    """Universal-hash MinHash over 64-bit shingle hashes."""
+def numpy_available() -> bool:
+    return _np is not None
 
-    def __init__(self, num_perm: int = 128, seed: int = 1) -> None:
+
+class MinHasher:
+    """Universal-hash MinHash over 64-bit shingle hashes.
+
+    ``use_numpy=None`` uses numpy when it is installed; ``True`` requires it and
+    ``False`` forces the pure-Python path. Both paths return the same signature.
+    """
+
+    def __init__(self, num_perm: int = 128, seed: int = 1, use_numpy: bool | None = None) -> None:
         if num_perm <= 0:
             raise ValueError("num_perm must be positive")
         self.num_perm = num_perm
@@ -78,12 +93,50 @@ class MinHasher:
             b = state % _MERSENNE_61
             coeffs.append((a, b))
         self._coeffs = tuple(coeffs)
+        if use_numpy and _np is None:
+            raise ImportError("use_numpy=True needs numpy (pip install 'lab-automation-atlas[fast]')")
+        self.use_numpy = _np is not None if use_numpy is None else bool(use_numpy)
+        if self.use_numpy:
+            a_col = _np.array([a for a, _ in coeffs], dtype=_np.uint64)[:, None]
+            self._np_a_hi = a_col >> _np.uint64(32)
+            self._np_a_lo = a_col & _np.uint64(0xFFFFFFFF)
+            self._np_b = _np.array([b for _, b in coeffs], dtype=_np.uint64)[:, None]
 
     def signature(self, shingles: Iterable[int]) -> tuple[int, ...]:
         sh = list(shingles)
         if not sh:
             return (_MAX_HASH,) * self.num_perm
+        if self.use_numpy:
+            return self._signature_numpy(sh)
         return tuple(min(((a * x + b) % _MERSENNE_61) & _MAX_HASH for x in sh) for a, b in self._coeffs)
+
+    def _signature_numpy(self, sh: list[int]) -> tuple[int, ...]:
+        """``min((a*x + b) mod (2**61 - 1)) & 0xFFFFFFFF`` exactly, in uint64 arithmetic.
+
+        a < 2**61 and x (reduced) < 2**61 are split into 32-bit halves so every
+        partial product fits in 64 bits; carries above bit 61 fold back in
+        because 2**61 is congruent to 1 modulo the Mersenne prime.
+        """
+        np = _np
+        p = np.uint64(_MERSENNE_61)
+        x = np.array(sh, dtype=np.uint64)[None, :]
+        x = (x & p) + (x >> np.uint64(61))
+        x = np.where(x >= p, x - p, x)
+        x_hi, x_lo = x >> np.uint64(32), x & np.uint64(0xFFFFFFFF)
+        hh = self._np_a_hi * x_hi  # < 2**58, weight 2**64 = 8 (mod p)
+        mid = self._np_a_hi * x_lo + self._np_a_lo * x_hi  # < 2**62, weight 2**32
+        ll = self._np_a_lo * x_lo  # < 2**64
+        acc = (
+            (hh << np.uint64(3))
+            + (mid >> np.uint64(29))
+            + ((mid & np.uint64((1 << 29) - 1)) << np.uint64(32))
+            + (ll & p)
+            + (ll >> np.uint64(61))
+        )
+        acc = (acc & p) + (acc >> np.uint64(61))
+        acc = np.where(acc >= p, acc - p, acc) + self._np_b
+        acc = np.where(acc >= p, acc - p, acc)
+        return tuple(int(v) for v in (acc & np.uint64(_MAX_HASH)).min(axis=1))
 
     @staticmethod
     def jaccard(sig_a: Sequence[int], sig_b: Sequence[int]) -> float:
@@ -113,12 +166,13 @@ class ContentIndex:
     minhash_threshold: float = 0.5
     seed: int = 1
     canaries: dict[str, str] = field(default_factory=dict)  # canary -> entry_id
+    use_numpy: bool | None = None
 
     def __post_init__(self) -> None:
         if self.num_perm % self.bands:
             raise ValueError("num_perm must be divisible by bands")
         self._rows = self.num_perm // self.bands
-        self._hasher = MinHasher(self.num_perm, self.seed)
+        self._hasher = MinHasher(self.num_perm, self.seed, use_numpy=self.use_numpy)
         self._items: list[tuple[str, tuple[int, ...]]] = []  # (entry_id, signature)
         self._exact: dict[str, int] = {}
         self._ngrams: dict[int, int] = {}
