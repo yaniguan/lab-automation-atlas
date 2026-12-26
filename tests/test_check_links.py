@@ -203,6 +203,7 @@ def test_waf_403_allowlist_vs_github_403_and_retries() -> None:
     assert vendor_res.display_status() == "403 (WAF allowlisted)"
 
     # Transient 429 -> 503 -> 206 Partial Content succeeds with recorded backoff sleeps
+    calls: list[str] = []
     sleeps: list[float] = []
 
     class _FlakyOpener:
@@ -634,7 +635,6 @@ def test_doi_registry_fallback_only_rescues_registered_unreachable_dois(
         "https://doi.org/10.1038/s41586-023-06734-w": 503,
     }
     registered = {"10.5281/zenodo.10577628", "10.5281/zenodo.12", "10.1038/s41586-023-06734-w"}
-    calls: list[str] = []
 
     def fake_check(url: str, **kwargs: object) -> lc.LinkCheckResult:
         if url in landing:
