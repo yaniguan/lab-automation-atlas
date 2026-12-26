@@ -36,6 +36,10 @@ python scripts/check_results_drift.py
 # Content-level eval_only contamination scan (canary, exact hash, 13-gram, MinHash)
 python scripts/bench_contamination.py --json-out results/contamination_traps.json
 
+# Real-data contamination measurement (#47): LAB-Bench ProtocolQA + BioProBench test items vs WLP protocol rows
+python scripts/prep_contamination_real.py --out-dir data/contam
+python scripts/bench_contamination.py --benchmark-jsonl data/contam/benchmark.jsonl --clean-jsonl data/contam/clean.jsonl --items 0 --clean-rows 4595 --traps-per-tier 1000 --sweep-clean-rows 4595 --compare-numpy --json-out results/contamination_real.json
+
 # Run offline Markdown/SSRF/local-path checks and unit tests
 python scripts/check_links.py --offline
 pytest

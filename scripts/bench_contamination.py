@@ -97,7 +97,8 @@ def light_edit_trap(rng: random.Random, item: dict[str, Any], vocab: list[str]) 
 
 def load_jsonl(path: str) -> list[dict[str, Any]]:
     out = []
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
+    # Split on "\n" only: str.splitlines() also breaks on U+2028, which occurs inside real items.
+    for line in Path(path).read_text(encoding="utf-8").split("\n"):
         if line.strip():
             row = json.loads(line)
             row["text"] = str(row["text"])
