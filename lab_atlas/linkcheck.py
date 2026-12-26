@@ -831,6 +831,56 @@ def _compute_redirect_warnings(original_url: str, final_url: str) -> tuple[bool,
     return cross_domain, root_redirect
 
 
+# DOI landing pages can be unreachable from CI even when the DOI itself is registered:
+# zenodo.org rate-limits or challenges datacenter networks, and some publishers answer
+# doi.org redirects with HTTP 503. In those cases the DOI registration is confirmed
+# through the Crossref or DataCite REST APIs instead of failing the link.
+DOI_REGISTRY_FALLBACK_CODES: frozenset[int | str] = frozenset(
+    {403, 429, 500, 502, 503, 504, "TIMEOUT", "URL_ERROR"}
+)
+_ZENODO_RECORD_RE = re.compile(r"^/(?:records?|record)/(\d+)/?$")
+
+
+def doi_for_registry_fallback(url: str) -> str | None:
+    """Return the DOI whose registration can stand in for an unreachable landing page."""
+    parts = urllib.parse.urlsplit(url)
+    host = (parts.hostname or "").lower()
+    if host in ("doi.org", "dx.doi.org"):
+        doi = urllib.parse.unquote(parts.path.lstrip("/"))
+        return doi if doi.startswith("10.") and "/" in doi else None
+    if host in ("zenodo.org", "www.zenodo.org"):
+        match = _ZENODO_RECORD_RE.match(parts.path)
+        if match:
+            return f"10.5281/zenodo.{match.group(1)}"
+    return None
+
+
+def confirm_doi_registration(
+    doi: str,
+    *,
+    timeout: float = 12.0,
+    resolve_dns: bool = True,
+    resolver: Callable[..., Any] | None = None,
+) -> int | None:
+    """Return the HTTP status of a DOI registry lookup when Crossref or DataCite knows the DOI."""
+    quoted = urllib.parse.quote(doi, safe="/")
+    for api_url in (
+        f"https://api.crossref.org/works/{quoted}",
+        f"https://api.datacite.org/dois/{quoted}",
+    ):
+        res = check_url(
+            api_url,
+            timeout=timeout,
+            max_retries=1,
+            resolve_dns=resolve_dns,
+            resolver=resolver,
+            _skip_mirror_fallback=True,
+        )
+        if res.ok and isinstance(res.status_code, int) and 200 <= res.status_code < 300:
+            return res.status_code
+    return None
+
+
 def check_url(
     url: str,
     *,
@@ -1069,6 +1119,24 @@ def check_url(
                 last_error = None
                 body_snippet = b""
                 break
+
+    if (
+        not _skip_mirror_fallback
+        and opener_factory is None
+        and last_code in DOI_REGISTRY_FALLBACK_CODES
+    ):
+        fallback_doi = doi_for_registry_fallback(request_url)
+        if fallback_doi is not None:
+            registry_status = confirm_doi_registration(
+                fallback_doi,
+                timeout=timeout,
+                resolve_dns=resolve_dns,
+                resolver=resolver,
+            )
+            if registry_status is not None:
+                last_code = registry_status
+                last_error = None
+                body_snippet = b""
 
     latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     title = _extract_title(body_snippet)

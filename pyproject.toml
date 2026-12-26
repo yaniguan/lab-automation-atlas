@@ -17,6 +17,10 @@ dev = [
     "pytest>=8.0",
     "jsonschema>=4.20",
     "license-expression>=30.0",
+    "numpy>=1.22",
+]
+fast = [
+    "numpy>=1.22",
 ]
 
 [project.scripts]

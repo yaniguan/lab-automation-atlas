@@ -1,21 +1,56 @@
 {
   "summary": {
-    "dataset_entries": 29,
-    "structurally_valid": 29,
+    "provenance": {
+      "git_commit": "eb95d53d3d5292ed777ab3ba57350b8f9dddb49c",
+      "catalog_entries": 94
+    },
+    "dataset_entries": 38,
+    "structurally_valid": 38,
     "mlcroissant_available": true,
     "mlcroissant_version": "1.1.1",
-    "mlcroissant_valid": 29,
+    "mlcroissant_valid": 38,
     "mlcroissant_error_types": {},
     "mlcroissant_warning_types": {
-      "Property \"https://schema.org/datePublished\" is recommended, but does not exist.": 29,
-      "Property \"https://schema.org/version\" is recommended, but does not exist.": 29,
-      "Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.": 3
+      "Property \"https://schema.org/datePublished\" is recommended, but does not exist.": 38,
+      "Property \"https://schema.org/version\" is recommended, but does not exist.": 38,
+      "Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.": 5
     },
     "upstream_checked": 9,
     "license_diff_counts": {
       "agree": 8,
       "disagree": 0,
       "missing": 1
+    },
+    "upstream_license_audit": {
+      "resolve_dns": false,
+      "entries_with_upstream_api": 28,
+      "entries_without_upstream_api": [
+        "alab-gpss",
+        "bio-protocol",
+        "chemotion-repository-reactions",
+        "coconut-2",
+        "crystallography-open-database",
+        "droid",
+        "indpensim-fermentation-logs",
+        "orderly",
+        "protocols-io",
+        "uci-gas-sensor-drift"
+      ],
+      "checks_by_source": {
+        "github": 12,
+        "huggingface": 9,
+        "zenodo": 12,
+        "dataverse": 1
+      },
+      "status_counts": {
+        "custom_licenseref": 1,
+        "error": 1,
+        "match": 31,
+        "unasserted_upstream": 1
+      },
+      "not_ok": [
+        "aqsoldb:dataverse:error"
+      ]
     }
   },
   "entries": [
@@ -28,7 +63,8 @@
         "  -  [Metadata(protocols.io)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
         "  -  [Metadata(protocols.io)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(protocols.io)] Property \"https://schema.org/version\" is recommended, but does not exist."
-      ]
+      ],
+      "upstream_license_audit": []
     },
     {
       "id": "bio-protocol",
@@ -39,7 +75,8 @@
         "  -  [Metadata(Bio-protocol)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
         "  -  [Metadata(Bio-protocol)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(Bio-protocol)] Property \"https://schema.org/version\" is recommended, but does not exist."
-      ]
+      ],
+      "upstream_license_audit": []
     },
     {
       "id": "wlp",
@@ -50,6 +87,16 @@
         "  -  [Metadata(Wet Lab Protocols (WLP))] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
         "  -  [Metadata(Wet Lab Protocols (WLP))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(Wet Lab Protocols (WLP))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "github",
+          "target": "chaitanya2334/WLP-Dataset",
+          "upstream_spdx": "MIT",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
       ]
     },
     {
@@ -60,6 +107,16 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(BioPlanner (BioProt))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(BioPlanner (BioProt))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "github",
+          "target": "bioplanner/bioplanner",
+          "upstream_spdx": null,
+          "status": "match",
+          "ok": true,
+          "detail": "No LICENSE file detected by GitHub API (HTTP 404)."
+        }
       ]
     },
     {
@@ -75,7 +132,25 @@
       "upstream_license": [
         "cc-by-nc-4.0"
       ],
-      "license_diff": "agree"
+      "license_diff": "agree",
+      "upstream_license_audit": [
+        {
+          "source": "huggingface",
+          "target": "BioProBench/BioProBench",
+          "upstream_spdx": "cc-by-nc-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "source": "github",
+          "target": "YuyangSunshine/bioprobench",
+          "upstream_spdx": "CC-BY-NC-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
     },
     {
       "id": "lab-bench",
@@ -90,7 +165,17 @@
       "upstream_license": [
         "cc-by-sa-4.0"
       ],
-      "license_diff": "agree"
+      "license_diff": "agree",
+      "upstream_license_audit": [
+        {
+          "source": "huggingface",
+          "target": "futurehouse/lab-bench",
+          "upstream_spdx": "cc-by-sa-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
     },
     {
       "id": "finebio",
@@ -100,6 +185,16 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(FineBio)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(FineBio)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "github",
+          "target": "aistairc/FineBio",
+          "upstream_spdx": null,
+          "status": "custom_licenseref",
+          "ok": true,
+          "detail": "Custom EULA document cited: blob/main/FineBio_License_Agreement.pdf"
+        }
       ]
     },
     {
@@ -115,7 +210,25 @@
       "upstream_license": [
         "mit"
       ],
-      "license_diff": "agree"
+      "license_diff": "agree",
+      "upstream_license_audit": [
+        {
+          "source": "huggingface",
+          "target": "jablonkagroup/ChemBench",
+          "upstream_spdx": "[\"mit\"]",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "source": "github",
+          "target": "lamalab-org/chembench",
+          "upstream_spdx": "MIT",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
     },
     {
       "id": "bixbench",
@@ -130,7 +243,25 @@
       "upstream_license": [
         "apache-2.0"
       ],
-      "license_diff": "agree"
+      "license_diff": "agree",
+      "upstream_license_audit": [
+        {
+          "source": "huggingface",
+          "target": "futurehouse/BixBench",
+          "upstream_spdx": "apache-2.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "source": "github",
+          "target": "Future-House/BixBench",
+          "upstream_spdx": "Apache-2.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
     },
     {
       "id": "massspecgym",
@@ -145,7 +276,25 @@
       "upstream_license": [
         "mit"
       ],
-      "license_diff": "agree"
+      "license_diff": "agree",
+      "upstream_license_audit": [
+        {
+          "source": "huggingface",
+          "target": "roman-bushuiev/MassSpecGym",
+          "upstream_spdx": "mit",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "source": "github",
+          "target": "pluskal-lab/MassSpecGym",
+          "upstream_spdx": "MIT",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
     },
     {
       "id": "multimodal-spectroscopic-dataset",
@@ -155,6 +304,16 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(Multimodal Spectroscopic Dataset (MSD))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(Multimodal Spectroscopic Dataset (MSD))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "11611178",
+          "upstream_spdx": "cdla-sharing-1.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
       ]
     },
     {
@@ -165,6 +324,16 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(AqSolDB)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(AqSolDB)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "dataverse",
+          "target": "10.7910/DVN/OVHAW8",
+          "upstream_spdx": null,
+          "status": "error",
+          "ok": false,
+          "detail": "HTTP Error 403: Forbidden"
+        }
       ]
     },
     {
@@ -175,6 +344,16 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(CALiSol-23)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(CALiSol-23)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "github",
+          "target": "Pele0599/CALiSol-23",
+          "upstream_spdx": null,
+          "status": "match",
+          "ok": true,
+          "detail": "No LICENSE file detected by GitHub API (HTTP 404)."
+        }
       ]
     },
     {
@@ -185,7 +364,8 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(Crystallography & Raman Open Databases (COD / ROD))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(Crystallography & Raman Open Databases (COD / ROD))] Property \"https://schema.org/version\" is recommended, but does not exist."
-      ]
+      ],
+      "upstream_license_audit": []
     },
     {
       "id": "omat24",
@@ -200,7 +380,17 @@
       "upstream_license": [
         "cc-by-4.0"
       ],
-      "license_diff": "agree"
+      "license_diff": "agree",
+      "upstream_license_audit": [
+        {
+          "source": "huggingface",
+          "target": "facebook/OMAT24",
+          "upstream_spdx": "cc-by-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
     },
     {
       "id": "dcase-task2-asd",
@@ -210,6 +400,16 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(DCASE Task 2 Machine Audio (2024-2026))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(DCASE Task 2 Machine Audio (2024-2026))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "10902294",
+          "upstream_spdx": "cc-by-nc-sa-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
       ]
     },
     {
@@ -220,7 +420,8 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(DROID)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(DROID)] Property \"https://schema.org/version\" is recommended, but does not exist."
-      ]
+      ],
+      "upstream_license_audit": []
     },
     {
       "id": "bigsoldb-2",
@@ -230,6 +431,16 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(BigSolDB 2.0)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(BigSolDB 2.0)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "15094979",
+          "upstream_spdx": "cc-by-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
       ]
     },
     {
@@ -240,6 +451,16 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(Buchwald-Hartwig HTE OOD Dataset (Schwaller Group))] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(Buchwald-Hartwig HTE OOD Dataset (Schwaller Group))] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "17634928",
+          "upstream_spdx": "cc-by-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
       ]
     },
     {
@@ -250,6 +471,16 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(PaRoutes 2.0)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(PaRoutes 2.0)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "6275421",
+          "upstream_spdx": "cc-by-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
       ]
     },
     {
@@ -260,7 +491,8 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(ORDerly)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(ORDerly)] Property \"https://schema.org/version\" is recommended, but does not exist."
-      ]
+      ],
+      "upstream_license_audit": []
     },
     {
       "id": "coconut-2",
@@ -270,7 +502,8 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(COCONUT 2.0)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(COCONUT 2.0)] Property \"https://schema.org/version\" is recommended, but does not exist."
-      ]
+      ],
+      "upstream_license_audit": []
     },
     {
       "id": "opxrd",
@@ -280,6 +513,16 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(opXRD)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(opXRD)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "15298026",
+          "upstream_spdx": "cc-by-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
       ]
     },
     {
@@ -290,7 +533,8 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(Ceder Group A-Lab / GPSS)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(Ceder Group A-Lab / GPSS)] Property \"https://schema.org/version\" is recommended, but does not exist."
-      ]
+      ],
+      "upstream_license_audit": []
     },
     {
       "id": "ehrsql-2024",
@@ -300,6 +544,16 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(EHRSQL-2024)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(EHRSQL-2024)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "github",
+          "target": "glee4810/ehrsql-2024",
+          "upstream_spdx": "CC-BY-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
       ]
     },
     {
@@ -315,7 +569,25 @@
       "upstream_license": [
         "mit"
       ],
-      "license_diff": "agree"
+      "license_diff": "agree",
+      "upstream_license_audit": [
+        {
+          "source": "huggingface",
+          "target": "xlangai/spider2-lite",
+          "upstream_spdx": "mit",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "source": "github",
+          "target": "xlang-ai/Spider2",
+          "upstream_spdx": "MIT",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
     },
     {
       "id": "putnambench",
@@ -328,7 +600,25 @@
       ],
       "upstream_status": "ok",
       "upstream_license": [],
-      "license_diff": "missing"
+      "license_diff": "missing",
+      "upstream_license_audit": [
+        {
+          "source": "huggingface",
+          "target": "amitayusht/PutnamBench",
+          "upstream_spdx": null,
+          "status": "unasserted_upstream",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "source": "github",
+          "target": "trishullab/PutnamBench",
+          "upstream_spdx": "[\"MIT\", \"Apache-2.0\"]",
+          "status": "match",
+          "ok": true,
+          "detail": "Inferred from upstream README (no root LICENSE file)."
+        }
+      ]
     },
     {
       "id": "uci-gas-sensor-drift",
@@ -338,7 +628,8 @@
       "mlcroissant_warnings": [
         "  -  [Metadata(UCI #224 Gas Sensor Array 36-Month Drift)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
         "  -  [Metadata(UCI #224 Gas Sensor Array 36-Month Drift)] Property \"https://schema.org/version\" is recommended, but does not exist."
-      ]
+      ],
+      "upstream_license_audit": []
     },
     {
       "id": "layered-depth",
@@ -353,7 +644,181 @@
       "upstream_license": [
         "cc0-1.0"
       ],
-      "license_diff": "agree"
+      "license_diff": "agree",
+      "upstream_license_audit": [
+        {
+          "source": "huggingface",
+          "target": "princeton-vl/LayeredDepth",
+          "upstream_spdx": "cc0-1.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    },
+    {
+      "id": "chemotion-files-eln",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Chemotion Files ELN Archival Logs)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Chemotion Files ELN Archival Logs)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "10577628",
+          "upstream_spdx": "cc-by-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    },
+    {
+      "id": "chemotion-repository-reactions",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Chemotion Repository Public Reactions)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+        "  -  [Metadata(Chemotion Repository Public Reactions)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Chemotion Repository Public Reactions)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": []
+    },
+    {
+      "id": "chemputer-modular-xdl-logs",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(Chemputer Modular Robot XDL & Topology Logs)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(Chemputer Modular Robot XDL & Topology Logs)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "15080399",
+          "upstream_spdx": "cc-by-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    },
+    {
+      "id": "sdl-thinfilm-campaign-logs",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(SDL Thin-Film Alloy Optimization Campaign Logs)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(SDL Thin-Film Alloy Optimization Campaign Logs)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "16901298",
+          "upstream_spdx": "cc-by-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    },
+    {
+      "id": "sdl-aunp-autonomous-logs",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(KIST Autonomous AuNP Synthesis Operation Logs)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(KIST Autonomous AuNP Synthesis Operation Logs)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "17786205",
+          "upstream_spdx": "cc-by-4.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    },
+    {
+      "id": "scatterlab-sdl-campaign",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(ScatterLab Autonomous Nanoparticle Scattering Campaign)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+        "  -  [Metadata(ScatterLab Autonomous Nanoparticle Scattering Campaign)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(ScatterLab Autonomous Nanoparticle Scattering Campaign)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "github",
+          "target": "AndySAnker/scatterlab-2026-tspdf-target-scattering",
+          "upstream_spdx": "Apache-2.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    },
+    {
+      "id": "indpensim-fermentation-logs",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(IndPenSim 100-Batch Industrial Bioreactor Logs)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(IndPenSim 100-Batch Industrial Bioreactor Logs)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": []
+    },
+    {
+      "id": "indpensim-bench",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(IndPenSim-Bench Fault-Tolerant Raman Soft-Sensing)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(IndPenSim-Bench Fault-Tolerant Raman Soft-Sensing)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "24544536",
+          "upstream_spdx": "apache2.0",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    },
+    {
+      "id": "plateshuttle-workcell-logs",
+      "structural_errors": [],
+      "mlcroissant_valid": true,
+      "mlcroissant_errors": [],
+      "mlcroissant_warnings": [
+        "  -  [Metadata(PlateShuttle Automated Microplate Workcell Logs)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+        "  -  [Metadata(PlateShuttle Automated Microplate Workcell Logs)] Property \"https://schema.org/version\" is recommended, but does not exist."
+      ],
+      "upstream_license_audit": [
+        {
+          "source": "zenodo",
+          "target": "15357369",
+          "upstream_spdx": "mit-license",
+          "status": "match",
+          "ok": true,
+          "detail": null
+        }
+      ]
     }
   ]
 }

@@ -25,9 +25,13 @@ python scripts/sync_catalog.py --check
 
 # Export the 38 dataset entries as Croissant 1.0 JSON-LD (eval_only flag and
 # contamination warning in the atlas: namespace); validate with mlcroissant and
-# diff licenses against upstream Hugging Face Croissant records
+# diff licenses against upstream Hugging Face Croissant records plus the
+# Hugging Face / GitHub / Zenodo / Dataverse license APIs
 lab-atlas export --format croissant
 python scripts/export_croissant.py --json-out results/croissant_export.json --fetch-upstream
+
+# Fail if results/*.json or doc counts drift from atlas.json (runs in CI)
+python scripts/check_results_drift.py
 
 # Content-level eval_only contamination scan (canary, exact hash, 13-gram, MinHash)
 python scripts/bench_contamination.py --json-out results/contamination_traps.json
@@ -150,7 +154,7 @@ Hardware drivers, declarative protocol IRs, device communication standards, camp
 | LabOP | Open RDF/UML laboratory protocol representation from the Bioprotocols Working Group. | `active` | [`MIT`](https://github.com/Bioprotocols/labop/blob/main/LICENSE.txt) | yes | [GitHub](https://github.com/Bioprotocols/labop), [site](https://www.bioprotocols.org/) |
 | SiLA 2 | Open gRPC/Protobuf microservice standard for laboratory instrument discovery and control. | `active` | [`MIT`](https://gitlab.com/SiLA2/sila_python/-/blob/master/LICENSE) | yes | [sila-standard.com](https://sila-standard.com/), [sila_python](https://gitlab.com/SiLA2/sila_python) |
 | Aquarium | Human-in-the-loop laboratory workflow, sample inventory, and technician execution LIMS (Krill DSL). | `archived` | [`MIT`](https://github.com/aquariumbio/aquarium/blob/master/LICENSE) | yes | [GitHub](https://github.com/aquariumbio/aquarium) |
-| XDL (Chemputer) | Executable XML/JSON chemical synthesis description language for modular batch/flow reactors. | `active` | [`LicenseRef-Custom-Check-Upstream`](https://croningroup.gitlab.io/chemputer/xdl/) *(non-OSI)* | no | [docs](https://croningroup.gitlab.io/chemputer/xdl/), [group](https://www.chem.gla.ac.uk/cronin/) |
+| XDL (Chemputer) | Executable XML/JSON chemical synthesis description language for modular batch/flow reactors. | `active` | [`LicenseRef-Custom-Check-Upstream`](https://croningroup.gitlab.io/chemputer/xdl/) *(non-OSI)* | no | [docs](https://croningroup.gitlab.io/chemputer/xdl/), [group](https://www.gla.ac.uk/schools/chemistry/staff/leecronin/) |
 | XDL generation | Rule- and NLP-based compiler translating prose organic synthesis procedures into XDL (no OSI license file). | `legacy` | [`NOASSERTION`](https://github.com/ac-rad/xdl-generation) *(non-OSI)* | no | [GitHub](https://github.com/ac-rad/xdl-generation) |
 | Atlas | Bayesian optimization planner for mixed continuous/categorical/molecular self-driving lab campaigns. | `active` | [`MIT`](https://github.com/aspuru-guzik-group/atlas/blob/main/LICENSE) | yes | [GitHub](https://github.com/aspuru-guzik-group/atlas) |
 | WEI | Argonne autonomous-lab workflow execution engine coordinating ROS2 arms and benchtop instruments. | `active` | [`MIT`](https://github.com/AD-SDL/wei/blob/main/LICENSE) | yes | [GitHub](https://github.com/AD-SDL/wei) |
