@@ -1,0 +1,391 @@
+{
+  "issue": 47,
+  "data": "local_jsonl",
+  "seed": 0,
+  "benchmark_items": 4441,
+  "traps_per_tier": 1000,
+  "clean_rows": 4595,
+  "index": {
+    "ngram_n": 13,
+    "minhash_shingle_n": 1,
+    "num_perm": 128,
+    "bands": 32,
+    "minhash_threshold": 0.5,
+    "build_seconds": 2.102,
+    "numpy_signatures": true,
+    "canaries": 1
+  },
+  "results": {
+    "url_only": {
+      "recall_verbatim": 0.0,
+      "recall_light_edit": 0.0,
+      "false_positives": 0,
+      "false_positive_rate": 0.0,
+      "clean_rows_per_s": 201545.9
+    },
+    "exact": {
+      "recall_verbatim": 1.0,
+      "recall_light_edit": 0.0,
+      "false_positives": 0,
+      "false_positive_rate": 0.0,
+      "clean_rows_per_s": 91773.8,
+      "false_positives_by_tier": {}
+    },
+    "exact+ngram13": {
+      "recall_verbatim": 1.0,
+      "recall_light_edit": 0.68,
+      "false_positives": 10,
+      "false_positive_rate": 0.002176,
+      "clean_rows_per_s": 22718.6,
+      "false_positives_by_tier": {
+        "ngram": 10
+      }
+    },
+    "exact+ngram13+minhash": {
+      "recall_verbatim": 1.0,
+      "recall_light_edit": 1.0,
+      "false_positives": 10,
+      "false_positive_rate": 0.002176,
+      "clean_rows_per_s": 4175.2,
+      "false_positives_by_tier": {
+        "ngram": 10
+      }
+    }
+  },
+  "minhash_sweep": [
+    {
+      "minhash_shingle_n": 1,
+      "threshold": 0.3,
+      "recall_light_edit": 1.0,
+      "false_positive_rate": 0.082046,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 1.0,
+      "gate_false_positives": 386,
+      "gate_false_positive_rate": 0.084004
+    },
+    {
+      "minhash_shingle_n": 1,
+      "threshold": 0.4,
+      "recall_light_edit": 1.0,
+      "false_positive_rate": 0.004135,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 1.0,
+      "gate_false_positives": 29,
+      "gate_false_positive_rate": 0.006311
+    },
+    {
+      "minhash_shingle_n": 1,
+      "threshold": 0.5,
+      "recall_light_edit": 1.0,
+      "false_positive_rate": 0.0,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 1.0,
+      "gate_false_positives": 10,
+      "gate_false_positive_rate": 0.002176
+    },
+    {
+      "minhash_shingle_n": 2,
+      "threshold": 0.3,
+      "recall_light_edit": 0.954,
+      "false_positive_rate": 0.0,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 0.974,
+      "gate_false_positives": 10,
+      "gate_false_positive_rate": 0.002176
+    },
+    {
+      "minhash_shingle_n": 2,
+      "threshold": 0.4,
+      "recall_light_edit": 0.944,
+      "false_positive_rate": 0.0,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 0.968,
+      "gate_false_positives": 10,
+      "gate_false_positive_rate": 0.002176
+    },
+    {
+      "minhash_shingle_n": 2,
+      "threshold": 0.5,
+      "recall_light_edit": 0.812,
+      "false_positive_rate": 0.0,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 0.905,
+      "gate_false_positives": 10,
+      "gate_false_positive_rate": 0.002176
+    },
+    {
+      "minhash_shingle_n": 3,
+      "threshold": 0.3,
+      "recall_light_edit": 0.718,
+      "false_positive_rate": 0.0,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 0.864,
+      "gate_false_positives": 10,
+      "gate_false_positive_rate": 0.002176
+    },
+    {
+      "minhash_shingle_n": 3,
+      "threshold": 0.4,
+      "recall_light_edit": 0.614,
+      "false_positive_rate": 0.0,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 0.817,
+      "gate_false_positives": 10,
+      "gate_false_positive_rate": 0.002176
+    },
+    {
+      "minhash_shingle_n": 3,
+      "threshold": 0.5,
+      "recall_light_edit": 0.314,
+      "false_positive_rate": 0.0,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 0.728,
+      "gate_false_positives": 10,
+      "gate_false_positive_rate": 0.002176
+    },
+    {
+      "minhash_shingle_n": 5,
+      "threshold": 0.3,
+      "recall_light_edit": 0.238,
+      "false_positive_rate": 0.0,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 0.706,
+      "gate_false_positives": 10,
+      "gate_false_positive_rate": 0.002176
+    },
+    {
+      "minhash_shingle_n": 5,
+      "threshold": 0.4,
+      "recall_light_edit": 0.12,
+      "false_positive_rate": 0.0,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 0.688,
+      "gate_false_positives": 10,
+      "gate_false_positive_rate": 0.002176
+    },
+    {
+      "minhash_shingle_n": 5,
+      "threshold": 0.5,
+      "recall_light_edit": 0.035,
+      "false_positive_rate": 0.0,
+      "clean_rows": 4595,
+      "gate_recall_verbatim": 1.0,
+      "gate_recall_light_edit": 0.681,
+      "gate_false_positives": 10,
+      "gate_false_positive_rate": 0.002176
+    }
+  ],
+  "not_run": [
+    "paraphrase tier (no --paraphrase-jsonl given)",
+    "semantic embedding + judge tier"
+  ],
+  "benchmark_by_source": {
+    "bioprobench/ERR": 1200,
+    "bioprobench/GEN": 772,
+    "bioprobench/ORD": 1161,
+    "bioprobench/PQA": 1200,
+    "lab-bench/ProtocolQA": 108
+  },
+  "recall_by_source": {
+    "bioprobench/ERR": {
+      "exact+ngram13:recall_verbatim": 1.0,
+      "traps_verbatim": 291,
+      "exact+ngram13:recall_light_edit": 0.6186,
+      "traps_light_edit": 291,
+      "exact+ngram13+minhash:recall_verbatim": 1.0,
+      "exact+ngram13+minhash:recall_light_edit": 1.0
+    },
+    "bioprobench/GEN": {
+      "exact+ngram13:recall_verbatim": 1.0,
+      "traps_verbatim": 158,
+      "exact+ngram13:recall_light_edit": 0.8734,
+      "traps_light_edit": 158,
+      "exact+ngram13+minhash:recall_verbatim": 1.0,
+      "exact+ngram13+minhash:recall_light_edit": 1.0
+    },
+    "bioprobench/ORD": {
+      "exact+ngram13:recall_verbatim": 1.0,
+      "traps_verbatim": 258,
+      "exact+ngram13:recall_light_edit": 0.8837,
+      "traps_light_edit": 258,
+      "exact+ngram13+minhash:recall_verbatim": 1.0,
+      "exact+ngram13+minhash:recall_light_edit": 1.0
+    },
+    "bioprobench/PQA": {
+      "exact+ngram13:recall_verbatim": 1.0,
+      "traps_verbatim": 266,
+      "exact+ngram13:recall_light_edit": 0.4023,
+      "traps_light_edit": 266,
+      "exact+ngram13+minhash:recall_verbatim": 1.0,
+      "exact+ngram13+minhash:recall_light_edit": 1.0
+    },
+    "lab-bench/ProtocolQA": {
+      "exact+ngram13:recall_verbatim": 1.0,
+      "traps_verbatim": 27,
+      "exact+ngram13:recall_light_edit": 1.0,
+      "traps_light_edit": 27,
+      "exact+ngram13+minhash:recall_verbatim": 1.0,
+      "exact+ngram13+minhash:recall_light_edit": 1.0
+    }
+  },
+  "criteria": {
+    "success_rule": "light-edit recall >= 0.95 and FPR <= 0.005",
+    "kill_rule": "no point with light-edit recall >= 0.9 at FPR <= 0.01",
+    "minhash_only_success_points": [
+      "n=1,t=0.4",
+      "n=1,t=0.5",
+      "n=2,t=0.3"
+    ],
+    "minhash_only_kill_rule_passing_points": [
+      "n=1,t=0.4",
+      "n=1,t=0.5",
+      "n=2,t=0.3",
+      "n=2,t=0.4"
+    ],
+    "gate_success_points": [
+      "n=1,t=0.5",
+      "n=2,t=0.3",
+      "n=2,t=0.4"
+    ],
+    "gate_kill_rule_passing_points": [
+      "n=1,t=0.4",
+      "n=1,t=0.5",
+      "n=2,t=0.3",
+      "n=2,t=0.4",
+      "n=2,t=0.5"
+    ]
+  },
+  "throughput": {
+    "clean_rows": 4595,
+    "pure_python": {
+      "build_seconds": 8.725,
+      "clean_rows_per_s": 979.5,
+      "flagged": 10
+    },
+    "numpy": {
+      "build_seconds": 2.12,
+      "clean_rows_per_s": 4137.3,
+      "flagged": 10
+    },
+    "numpy_speedup_x": 4.22,
+    "identical_verdicts": true
+  },
+  "prep": {
+    "benchmark_items": 4441,
+    "benchmark_by_source": {
+      "bioprobench/ERR": 1200,
+      "bioprobench/GEN": 772,
+      "bioprobench/ORD": 1161,
+      "bioprobench/PQA": 1200,
+      "lab-bench/ProtocolQA": 108
+    },
+    "clean_rows_before_dedup": 4595,
+    "clean_rows_dropped_as_benchmark_text": 0,
+    "clean_rows": 4595,
+    "clean_min_words": 30,
+    "wlp_protocols": 622,
+    "sources": {
+      "benchmark": "LAB-Bench ProtocolQA (futurehouse/lab-bench, Hugging Face dataset viewer rows) and BioProBench test splits PQA, ORD, ERR, GEN (BioProBench/BioProBench)",
+      "clean": "Wet Lab Protocols (WLP) corpus, https://github.com/chaitanya2334/WLP-Dataset, MIT, train_commercial in atlas.json; protocol lines merged into rows of at least 30 words"
+    }
+  },
+  "default_config_flagged_clean_rows": {
+    "count": 10,
+    "labeling": "Each flagged clean row was read against the matched benchmark item.",
+    "labels": [
+      {
+        "clean_index": 1000,
+        "clean_source": "https://github.com/chaitanya2334/WLP-Dataset/blob/master/test/protocol_17.txt",
+        "item_index": 1,
+        "item_source": "lab-bench/ProtocolQA",
+        "tier": "ngram",
+        "label": "true near-duplicate"
+      },
+      {
+        "clean_index": 1002,
+        "clean_source": "https://github.com/chaitanya2334/WLP-Dataset/blob/master/test/protocol_17.txt",
+        "item_index": 1,
+        "item_source": "lab-bench/ProtocolQA",
+        "tier": "ngram",
+        "label": "true near-duplicate"
+      },
+      {
+        "clean_index": 1005,
+        "clean_source": "https://github.com/chaitanya2334/WLP-Dataset/blob/master/test/protocol_17.txt",
+        "item_index": 1,
+        "item_source": "lab-bench/ProtocolQA",
+        "tier": "ngram",
+        "label": "true near-duplicate"
+      },
+      {
+        "clean_index": 1007,
+        "clean_source": "https://github.com/chaitanya2334/WLP-Dataset/blob/master/test/protocol_17.txt",
+        "item_index": 1,
+        "item_source": "lab-bench/ProtocolQA",
+        "tier": "ngram",
+        "label": "true near-duplicate"
+      },
+      {
+        "clean_index": 1009,
+        "clean_source": "https://github.com/chaitanya2334/WLP-Dataset/blob/master/test/protocol_17.txt",
+        "item_index": 1,
+        "item_source": "lab-bench/ProtocolQA",
+        "tier": "ngram",
+        "label": "true near-duplicate"
+      },
+      {
+        "clean_index": 1010,
+        "clean_source": "https://github.com/chaitanya2334/WLP-Dataset/blob/master/test/protocol_17.txt",
+        "item_index": 1,
+        "item_source": "lab-bench/ProtocolQA",
+        "tier": "ngram",
+        "label": "true near-duplicate"
+      },
+      {
+        "clean_index": 2578,
+        "clean_source": "https://github.com/chaitanya2334/WLP-Dataset/blob/master/train/protocol_243.txt",
+        "item_index": 1,
+        "item_source": "lab-bench/ProtocolQA",
+        "tier": "ngram",
+        "label": "true near-duplicate"
+      },
+      {
+        "clean_index": 2579,
+        "clean_source": "https://github.com/chaitanya2334/WLP-Dataset/blob/master/train/protocol_243.txt",
+        "item_index": 1,
+        "item_source": "lab-bench/ProtocolQA",
+        "tier": "ngram",
+        "label": "true near-duplicate"
+      },
+      {
+        "clean_index": 2580,
+        "clean_source": "https://github.com/chaitanya2334/WLP-Dataset/blob/master/train/protocol_243.txt",
+        "item_index": 1,
+        "item_source": "lab-bench/ProtocolQA",
+        "tier": "ngram",
+        "label": "true near-duplicate"
+      },
+      {
+        "clean_index": 2581,
+        "clean_source": "https://github.com/chaitanya2334/WLP-Dataset/blob/master/train/protocol_243.txt",
+        "item_index": 1,
+        "item_source": "lab-bench/ProtocolQA",
+        "tier": "ngram",
+        "label": "true near-duplicate"
+      }
+    ],
+    "summary": "All 10 flagged rows are chunks of two WLP copies of the QIAprep Spin Miniprep protocol (test/protocol_17.txt and train/protocol_243.txt), and all 10 matched LAB-Bench ProtocolQA item index 1, whose embedded protocol is the same QIAprep miniprep procedure with small wording and kit-version differences. They are true near-duplicates that the literal containment filter in prep_contamination_real.py did not remove, not formulaic overlap, so the measured 0.2176% flag rate overstates the false-positive rate on genuinely clean rows."
+  },
+  "defaults_decision": "Keep the defaults (exact+ngram13+minhash, unigram MinHash, threshold 0.5): light-edit recall 1.0 and flag rate 0.2176% on the real clean corpus meet light-edit recall >= 0.95 and FPR <= 0.5%. The kill criterion is not met."
+}

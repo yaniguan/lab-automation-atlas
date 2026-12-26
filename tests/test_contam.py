@@ -162,3 +162,18 @@ def test_excluded_unlicensed_opentrons_protocols_blocked_even_when_claiming_mit(
             assert guard.audit_row(row).allowed is False, f"audit_row admitted {url} ({lic})"
             pkt = autolab_wire.process_packet(dict(row))
             assert pkt["halted"] is True, f"process_packet admitted {url} ({lic})"
+
+
+def test_real_contamination_receipt_meets_success_rule() -> None:
+    import json
+    from pathlib import Path
+
+    receipt = json.loads((Path(__file__).resolve().parents[1] / "results" / "contamination_real.json").read_text())
+    assert receipt["data"] == "local_jsonl"
+    assert receipt["benchmark_items"] == 4441
+    assert receipt["clean_rows"] == 4595
+    default = receipt["results"]["exact+ngram13+minhash"]
+    assert default["recall_light_edit"] >= 0.95
+    assert default["false_positive_rate"] <= 0.005
+    assert "n=1,t=0.5" in receipt["criteria"]["gate_success_points"]
+    assert receipt["default_config_flagged_clean_rows"]["count"] == default["false_positives"]
