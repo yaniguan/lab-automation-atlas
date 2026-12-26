@@ -203,7 +203,6 @@ def test_waf_403_allowlist_vs_github_403_and_retries() -> None:
     assert vendor_res.display_status() == "403 (WAF allowlisted)"
 
     # Transient 429 -> 503 -> 206 Partial Content succeeds with recorded backoff sleeps
-    calls: list[str] = []
     sleeps: list[float] = []
 
     class _FlakyOpener:
@@ -610,3 +609,71 @@ def test_issue_29_markdown_unbracketed_prose_escaped_brackets_and_indented_fence
         "https://example.com/badge.svg",
         "https://example.com/builds",
     ]
+
+
+def test_doi_registry_fallback_targets() -> None:
+    from lab_atlas.linkcheck import doi_for_registry_fallback
+
+    assert doi_for_registry_fallback("https://doi.org/10.1038/s41586-023-06734-w") == "10.1038/s41586-023-06734-w"
+    assert doi_for_registry_fallback("https://zenodo.org/records/10577628") == "10.5281/zenodo.10577628"
+    assert doi_for_registry_fallback("https://zenodo.org/record/6275421") == "10.5281/zenodo.6275421"
+    assert doi_for_registry_fallback("https://zenodo.org/") is None
+    assert doi_for_registry_fallback("https://github.com/yaniguan/lab-automation-atlas") is None
+    assert doi_for_registry_fallback("https://doi.org/not-a-doi") is None
+
+
+def test_doi_registry_fallback_only_rescues_registered_unreachable_dois(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import lab_atlas.linkcheck as lc
+
+    landing = {
+        "https://zenodo.org/records/10577628": 403,
+        "https://zenodo.org/records/99999999999": 403,
+        "https://zenodo.org/records/12": 404,
+        "https://doi.org/10.1038/s41586-023-06734-w": 503,
+    }
+    registered = {"10.5281/zenodo.10577628", "10.5281/zenodo.12", "10.1038/s41586-023-06734-w"}
+    calls: list[str] = []
+
+    def fake_check(url: str, **kwargs: object) -> lc.LinkCheckResult:
+        if url in landing:
+            code = landing[url]
+            return lc.LinkCheckResult(url=url, final_url=url, status_code=code, ok=False, method="GET")
+        for prefix in ("https://api.crossref.org/works/", "https://api.datacite.org/dois/"):
+            if url.startswith(prefix):
+                doi = url[len(prefix):]
+                ok = doi in registered and prefix.startswith("https://api.datacite.org")
+                return lc.LinkCheckResult(
+                    url=url, final_url=url, status_code=200 if ok else 404, ok=ok, method="GET"
+                )
+        raise AssertionError(f"unexpected URL {url}")
+
+    monkeypatch.setattr(lc, "check_url", fake_check)
+    assert lc.confirm_doi_registration("10.5281/zenodo.10577628") == 200
+    assert lc.confirm_doi_registration("10.5281/zenodo.99999999999") is None
+
+    # Drive the fallback branch directly through the real check_url with a stubbed transport.
+    monkeypatch.undo()
+
+    def fake_open(self: object, req: urllib.request.Request, timeout: float | None = None) -> object:
+        url = req.full_url
+        code = landing.get(url)
+        if code is None:
+            for prefix in ("https://api.crossref.org/works/", "https://api.datacite.org/dois/"):
+                if url.startswith(prefix):
+                    doi = url[len(prefix):]
+                    code = 200 if doi in registered and "datacite" in prefix else 404
+        if code is None:
+            code = 200
+        if code >= 400:
+            raise urllib.error.HTTPError(url, code, "stub", email.message.Message(), io.BytesIO(b""))
+        return _SpyResponse(code, url, b"<html><title>ok</title></html>")
+
+    monkeypatch.setattr(urllib.request.OpenerDirector, "open", fake_open)
+    monkeypatch.setattr(lc.time, "sleep", lambda _s: None)
+    assert lc.check_url("https://zenodo.org/records/10577628", resolve_dns=False).ok
+    assert not lc.check_url("https://zenodo.org/records/99999999999", resolve_dns=False).ok
+    assert lc.check_url("https://doi.org/10.1038/s41586-023-06734-w", resolve_dns=False).ok
+    missing = lc.check_url("https://zenodo.org/records/12", resolve_dns=False)
+    assert not missing.ok and missing.status_code == 404
